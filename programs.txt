@@ -1,0 +1,360 @@
+@1 x|5;-2;0;9
+Name a result|Set y to twice x plus 3. Print y.|Multiply with * before adding 3.|y = 2*x + 3\nprint(y)|y = ...\nprint(y)
+Keep the old value|Save x in old. Increase x by 4, then print old and the new x on one line.|Assign old first. A comma in print separates the numbers with a space.|old = x\nx = x + 4\nprint(old, x)
+Chain two updates|Set a to x + 2 and b to three times a. Increase a by b. Print a and b in that order.|Work from top to bottom. Changing a at the end leaves b unchanged.|a = x + 2\nb = 3*a\na = a + b\nprint(a, b)
+@2 a,b|4,2;3,5;10,1;6,6
+Rectangle|Print the area of a rectangle with sides a and b.|Multiply the lengths.|print(a*b)
+Square border|Print the area left when a square of side a is cut from a square of side a + b.|Square the entire sum using parentheses.|print((a+b)**2-a**2)
+Mean of cubes|Print the difference between the average of a³ and b³ and the cube of their average, in that order.|Calculate the two averages separately before subtracting.|m=(a+b)/2\nprint((a**3+b**3)/2-m**3)
+@3 s,t|'7','2';'12','3';'0','9';'4','11'
+Read digits|Convert both strings to integers and print their sum.|Convert each input separately.|print(int(s)+int(t))
+Join then double|Join the two strings in order, convert the result to an integer and print twice its value.|Parentheses decide when text becomes a number.|print(int(s+t)*2)
+Two interpretations|Print the difference between the integer formed by joining s then t and the integer formed in reverse order. Then print the decimal average of the two original numbers on the same line.|Joining before conversion and adding after conversion give different results.|delta=int(s+t)-int(t+s)\nprint(delta,(float(s)+float(t))/2)
+@4 n|137;60;0;3661
+Pairs|Print the number of complete pairs in n objects, then the number left over.|Use floor division and remainder.|print(n//2,n%2)
+Minutes and seconds|Convert n seconds into whole minutes and remaining seconds. Print both.|A minute contains 60 seconds.|print(n//60,n%60)
+Digital clock|Convert n seconds into hours, remaining minutes and remaining seconds. Print the three integers separated by spaces.|Find the seconds left after complete hours before extracting minutes.|rest=n%3600\nprint(n//3600,rest//60,rest%60)
+@5 d|7.125;13.0;0.875;100.75
+Distance label|Print d with two decimal places followed by a space and cm.|An f-string can format a number with .2f.|print(f"{d:.2f} cm")
+Unit conversion|Convert d centimetres to metres and print it with four decimal places followed by a space and m.|Divide by 100 before formatting.|print(f"{d/100:.4f} m")
+Measurement report|For a square of side d cm, print the perimeter and area in the form P=28.50 cm, A=50.766 cm². Use two and three decimal places respectively.|Put two expressions with different precision in the same f-string.|print(f"P={4*d:.2f} cm, A={d**2:.3f} cm²")
+@6 stdin|'6';'2.5';'0';'11.25'
+Read a side|Read one length using input(). Print the square’s perimeter.|Convert the line to float before multiplying.|s=float(input())\nprint(4*s)
+Cube volume|Read one side length and print a cube’s surface area and volume on one line.|The cube has six square faces.|a=float(input())\nprint(6*a**2,a**3)
+Convert a temperature|Read a Celsius value, calculate Fahrenheit and kelvin, and print both to two decimal places separated by a space.|F = 1.8C + 32 and K = C + 273.15.|c=float(input())\nprint(f"{1.8*c+32:.2f} {c+273.15:.2f}")
+@7 x|-2;0;7;10;12
+In range|Print whether x lies from 0 to 10 inclusive.|Chain two comparisons.|print(0<=x<=10)
+Even and positive|Print whether x is both positive and even.|A remainder of zero means an even integer.|print(x>0 and x%2==0)
+Two intervals|Print whether x lies in either [−3, 0) or (5, 10] but is not 7.|Combine the intervals with or inside parentheses, then use and.|print((-3<=x<0 or 5<x<=10) and x!=7)
+@8 a,b|0.1+0.2,0.3;0.0,0.0000001;3.0,3.1;1.5,1.5
+Exact match|Print whether a and b are exactly equal.|Use == to compare values.|print(a==b)
+Absolute tolerance|Print whether the gap is at most 0.000001, independent of size.|Use abs on a difference.|print(abs(a-b)<=0.000001)
+Exact or close|Print two Booleans on one line. Show exact equality first, then math.isclose with relative tolerance 0.01 and absolute tolerance 0.000001.|Import math and name both tolerance arguments.|import math\nprint(a==b,math.isclose(a,b,rel_tol=0.01,abs_tol=1e-6))
+@9 x|-4;0;9;2
+Absolute value|Use if and else to print the non-negative magnitude of x.|Negate x only when negative.|if x<0:\n    print(-x)\nelse:\n    print(x)
+Safe reciprocal|Use if to print undefined for zero, otherwise print 1 divided by x.|Check the denominator before calculating.|if x==0:\n    print("undefined")\nelse:\n    print(1/x)
+Real roots|Solve t² = x. Print none for negatives, 0 for zero, otherwise print the negative and positive root in order. Use nested if statements.|An outer if can rule out negatives. Use a second if inside else.|if x<0:\n    print("none")\nelse:\n    if x==0:\n        print(0)\n    else:\n        print(-(x**0.5),x**0.5)
+@10 a,b,c|1,-2,1;1,0,1;1,-5,6;0,2,6;0,0,3;0,0,0
+Coefficient sign|Use if, elif and else to print positive, negative or zero for b.|Check the two strict signs first.|if b>0:\n    print("positive")\nelif b<0:\n    print("negative")\nelse:\n    print("zero")
+Equation family|Print quadratic if a is nonzero, linear if only b is nonzero among a and b, and constant otherwise.|The highest nonzero coefficient sets the degree.|if a!=0:\n    print("quadratic")\nelif b!=0:\n    print("linear")\nelse:\n    print("constant")
+All real cases|Print the number of distinct real roots of ax² + bx + c = 0. For an identity print infinite. Include linear and constant cases.|Handle a = 0 separately before checking the discriminant.|d=b*b-4*a*c\nif a==0:\n    if b!=0: print(1)\n    elif c==0: print("infinite")\n    else: print(0)\nelif d<0: print(0)\nelif d==0: print(1)\nelse: print(2)
+@11 n|4;1;0;7
+Square sum|Use a for loop to print 1² + 2² + … + n².|Include n by stopping at n + 1.|s=0\nfor i in range(1,n+1):\n    s+=i**2\nprint(s)
+Odd product|Use a for loop to multiply the odd positive integers up to n inclusive. Print 1 if there are none.|Start the product at 1. Step by two from 1.|p=1\nfor i in range(1,n+1,2):\n    p*=i\nprint(p)
+Alternating powers|Use a for loop to add odd squares and subtract even squares from 1 through n. Print one total.|Test each term’s parity inside the loop.|s=0\nfor i in range(1,n+1):\n    if i%2: s+=i*i\n    else: s-=i*i\nprint(s)
+@12 n|20;1;32;0;105
+Double past n|Use while to find and print the first power of two strictly larger than n, starting at 1.|Continue doubling at equality.|x=1\nwhile x<=n:\n    x*=2\nprint(x)
+Digit sum|Use while to sum the decimal digits of n. Print the total.|Take the remainder by 10 and remove the last digit by floor division.|s=0\nwhile n:\n    s+=n%10\n    n//=10\nprint(s)
+Integer root|Use while to print the largest integer k with k² ≤ n, followed by n − k².|Test whether the next integer would fit.|k=0\nwhile (k+1)**2<=n:\n    k+=1\nprint(k,n-k*k)
+@13 n|9;2;17;25
+First multiple|Search 1 through n with a loop and break at the first multiple of 5. Print that value or 0 if none exists.|Set a default answer before the loop.|answer=0\nfor i in range(1,n+1):\n    if i%5==0:\n        answer=i\n        break\nprint(answer)
+Skip multiples|Use continue to skip numbers divisible by 3 or 5. Print the sum of the others from 1 to n inclusive.|Place the update after the skip.|s=0\nfor i in range(1,n+1):\n    if i%3==0 or i%5==0: continue\n    s+=i\nprint(s)
+Smallest factor|Search from 2 and break at the first divisor less than n. Print that divisor or prime when none exists.|A loop’s else block runs when no break occurred.|for i in range(2,n):\n    if n%i==0:\n        print(i)\n        break\nelse:\n    print("prime")
+@14 op,a,b|'+',2,3;'*',4,2;'/',9,3;'/',5,0;'-',7,9;'?',2,3
+Match a command|Use match to print sum for +, product for * and other otherwise.|Put literal commands in quotes.|match op:\n    case "+": print("sum")\n    case "*": print("product")\n    case _: print("other")
+Three operations|Use match to calculate a + b, a − b or a × b for the matching command. Print unknown otherwise.|Use a separate case for each supported operator.|match op:\n    case "+": print(a+b)\n    case "-": print(a-b)\n    case "*": print(a*b)\n    case _: print("unknown")
+Guarded division|Use match for all four arithmetic commands. Print undefined for division by zero and unknown for other commands.|Inside the division case check b before dividing.|match op:\n    case "+": print(a+b)\n    case "-": print(a-b)\n    case "*": print(a*b)\n    case "/":\n        if b==0: print("undefined")\n        else: print(a/b)\n    case _: print("unknown")
+@15 v|[3,5,8];[0,1,3,7];[-5,0,5,10,12]
+End values|Print the sum of the first and last entries.|Use indices 0 and −1.|print(v[0]+v[-1])
+Repair a sample|Replace the second entry with the average of its neighbours. Print the changed list.|Use indices 0 and 2 to compute the new value.|v[1]=(v[0]+v[2])/2\nprint(v)
+Reverse in place|Reverse the list by swapping symmetric items in a loop. Print the result.|Visit the first half only. Save an item before overwriting it.|for i in range(len(v)//2):\n    t=v[i]\n    v[i]=v[-1-i]\n    v[-1-i]=t\nprint(v)
+@16 a|[1,2,3,4];[8,4,1];[0,1,7,3,2]
+Middle slice|Print a list excluding the first and last items.|A negative stop counts from the end.|print(a[1:-1])
+Rotate right|Print a new list with the last two items moved to the front in their original order.|Join two slices with +.|print(a[-2:]+a[:-2])
+Separate copy|Make a copy of a and reverse only the interior items of the copy. Print a and the copy on separate lines.|Assign to the inner slice of a shallow copy.|b=a[:]\nb[1:-1]=b[1:-1][::-1]\nprint(a)\nprint(b)
+@17 p,q|(3,4),(0,0);(1,3),(4,7);(-3,2),(-3,2)
+Swap a point|Unpack p and print the tuple with its coordinates reversed.|Put the pair in parentheses inside print.|x,y=p\nprint((y,x))
+Midpoint|Print the midpoint of p and q as a tuple.|Average each coordinate separately.|x,y=p\nu,v=q\nprint(((x+u)/2,(y+v)/2))
+Segment report|Print the displacement tuple from p to q and then its Euclidean length on separate lines.|Unpack the two points and subtract before squaring.|x,y=p\nu,v=q\na,b=u-x,v-y\nprint((a,b))\nprint((a*a+b*b)**0.5)
+@18 a,b|[1,2,2,4],[2,3];[],[1,1];[7,3],[3,7];[8,2],[2,4,5]
+Shared values|Print the number of distinct elements common to both lists.|Intersect two sets.|print(len(set(a)&set(b)))
+Unique to one|Print a sorted list of values found in exactly one list.|For sets, ^ is symmetric difference.|print(sorted(set(a)^set(b)))
+Similarity|Print the size of the intersection divided by the size of the union. Use 1 for two empty lists.|Convert to sets first. Test the union before dividing.|u=set(a).union(b)\nif u: print(len(set(a)&set(b))/len(u))\nelse: print(1)
+@19 d,x|{'m':2,'b':1},3;{'m':0,'b':4},8;{'m':-2,'b':0},-3
+Read a line|Print the value of mx + b using the coefficients in d.|Read m and b using their text keys.|print(d["m"]*x+d["b"])
+Translate a line|Move the line up by x units and print the updated dictionary.|A vertical shift changes the intercept.|d['b']+=x\nprint(d)
+Inverse line|Solve m t + b = x. Print the numeric t, all for an identity or none for an inconsistent equation.|Handle slope zero separately.|m,b=d['m'],d['b']\nif m: print((x-b)/m)\nelif b==x: print("all")\nelse: print("none")
+@20 xs|[1,2,3,4];[-2,-1,0,1];[];[0,3,6]
+Cubes|Use a list comprehension to print the cubes of xs.|Keep the original order.|print([x**3 for x in xs])
+Select then square|Use a list comprehension to print squares of positive odd values only.|Combine two conditions after if.|print([x*x for x in xs if x>0 and x%2])
+Product matrix|Use nested list comprehensions to print a matrix where row i contains xs[i] times each element of xs.|Use one comprehension to build each row and another to repeat it.|print([[x*y for y in xs] for x in xs])
+@21 a,b|[2,3],[4,5];[0,-1,3],[1,5,2];[],[]
+Coordinate sums|Use zip to print a list of pairwise sums.|Unpack each pair.|print([x+y for x,y in zip(a,b)])
+Coincidences|Print a list of one-based positions where a and b have different values. Use enumerate.|Enumerate a zip starting at 1.|print([i for i,(x,y) in enumerate(zip(a,b),1) if x!=y])
+Running dot product|Print a list of tuples with the one-based index and running dot product at each step.|Update the sum before appending each tuple.|s=0\nout=[]\nfor i,(x,y) in enumerate(zip(a,b),1):\n    s+=x*y\n    out.append((i,s))\nprint(out)
+@22 xs|[2,5,8];[4,6];[1,2,3,4,5];[-5]
+Serve first|Create a deque and print the oldest item after removing it.|Import deque from collections.|from collections import deque\nprint(deque(xs).popleft())
+Move to back|Use a deque to move the oldest item to the back and print the resulting list.|Append the result of popleft.|from collections import deque\nq=deque(xs)\nq.append(q.popleft())\nprint(list(q))
+Alternate ends|Use a deque to remove items alternately from the front and back until empty. Print the removal order as a list.|Check that the queue is still nonempty after removing the first item.|from collections import deque\nq=deque(xs)\nout=[]\nwhile q:\n    out.append(q.popleft())\n    if q: out.append(q.pop())\nprint(out)
+@23 x|2;0;-1;4
+Define a rule|Define f(t) returning t² + 1. Print f(x).|Keep the print outside the definition.|def f(t):\n    return t*t+1\nprint(f(x))
+Composition|Define f(t) = t² + 1 and g(t) = 2t. Print f(g(x)) and g(f(x)) on one line.|Apply the inner function first.|def f(t): return t*t+1\ndef g(t): return 2*t\nprint(f(g(x)),g(f(x)))
+Function difference|Define f(t) = t³. Define change(t) returning f(t+1) − f(t−1). Print change(x).|Reuse f twice inside change.|def f(t): return t**3\ndef change(t): return f(t+1)-f(t-1)\nprint(change(x))
+@24 x,m|4,2;0,-3;-3,5
+Default slope|Define line(t, slope=1) returning slope times t. Print line(x).|A default value belongs in the definition.|def line(t,slope=1): return slope*t\nprint(line(x))
+Keyword values|Define line(t, slope=1, b=0) for slope times t plus b. Print line(x) with only b overridden to m.|Use the b keyword when calling.|def line(t,slope=1,b=0): return slope*t+b\nprint(line(x,b=m))
+Compose two lines|Use the same line rule to apply slope m and intercept 2 to x, then use that result as input with default slope and intercept m. Print the final value.|Assign the first call’s return value to a variable.|def line(t,slope=1,b=0): return slope*t+b\nz=line(x,m,2)\nprint(line(z,b=m))
+@25 x|10;0;-8;3
+Local shift|Define shift(x) that adds one to its local x and returns it. Print shift(x) and the outer x.|Call the function inside print.|def shift(x):\n    x+=1\n    return x\nprint(shift(x),x)
+Nested scope|Inside double_shift(t), define inc() that returns t + 1. Return twice inc() and print double_shift(x).|The inner function can read t.|def double_shift(t):\n    def inc(): return t+1\n    return 2*inc()\nprint(double_shift(x))
+Persistent counter|Define a function that starts a local counter at x. Inside it, use nonlocal to increment that counter twice through a nested function. Print both successive counts, then unchanged x on the same line.|Use a parameter for the starting count. Return the pair and unpack it.|def counter(n):\n    def inc():\n        nonlocal n\n        n+=1\n        return n\n    return inc(),inc()\na,b=counter(x)\nprint(a,b,x)
+@26 xs|[3,-1,2];[-4,1,-1,3];[2,-2,0];[]
+By magnitude|Print the values sorted by absolute value, keeping ties in their original order.|Use a key in sorted.|print(sorted(xs,key=abs))
+Nearest to two|Print the list sorted by distance to 2. Preserve ties.|Use a lambda returning an absolute difference.|print(sorted(xs,key=lambda x: abs(x-2)))
+Transform and total|Define total(fn, data) that sums fn applied to each entry. Print totals for abs and for squaring on one line.|Pass the rule itself and call it inside the function.|def total(fn,data): return sum(fn(t) for t in data)\nprint(total(abs,xs),total(lambda t:t*t,xs))
+@27 a,b|3,4;12,5;1,1;0,3
+Hypotenuse|Use math.hypot to print the length of the vector (a,b).|Import math first.|import math\nprint(math.hypot(a,b))
+Heading|Use math.atan2 to find the angle from the positive x axis in degrees, rounded to four decimal places.|Pass the vertical coordinate first, then convert radians to degrees.|import math\nprint(round(math.degrees(math.atan2(b,a)),4))
+Integer direction|Use math.gcd to reduce the integer direction (a,b) to its simplest pair. Print the reduced components and then their length on a single line.|Divide both components by their greatest common divisor.|import math\nd=math.gcd(a,b)\nx,y=a//d,b//d\nprint(x,y,math.hypot(x,y))
+@28 names|['math','zz_absent_7'];['sys','json'];['made_up_x'];[]
+Available count|Use importlib.util.find_spec to print the number of available modules in names.|A missing module has no spec.|import importlib.util as u\nprint(sum(u.find_spec(s) is not None for s in names))
+Missing modules|Print a sorted list of the unavailable names using find_spec.|Filter the names for a None result.|import importlib.util as u\nprint(sorted(s for s in names if u.find_spec(s) is None))
+Environment report|Use find_spec to print a dictionary mapping each name to True if present, False otherwise.|Build the dictionary with a comprehension.|import importlib.util as u\nprint({s:u.find_spec(s) is not None for s in names})
+@29 xs|[1,2,3];[];[-2,8,1];[12]
+Save a row|Use open to write xs as space-separated numbers to row.txt, read it back and print the stored text.|Convert each number to a string before joining.|with open("row.txt","w") as f: f.write(" ".join(map(str,xs)))\nwith open("row.txt") as f: print(f.read())
+Sum a file|Use open to write one integer per line to data.txt. Read it back and print the sum, or 0 for an empty file.|Iteration over a text file yields lines.|with open("data.txt","w") as f:\n    for x in xs: print(x,file=f)\nwith open("data.txt") as f: print(sum(int(s) for s in f))
+Append a check|Write each value on its own line, append their total as another line in append mode and print the list of integers read back.|Open the file three times using modes w, a and r.|with open("nums.txt","w") as f:\n    for x in xs: print(x,file=f)\nwith open("nums.txt","a") as f: print(sum(xs),file=f)\nwith open("nums.txt") as f: print([int(s) for s in f])
+@30 rows|['name,qty','A,3','B,5'];['name,qty','A,2','A,3','B,0'];['name,qty'];['name,qty','"X,Y",4']
+Read names|Use csv.DictReader and print a list of names in order.|Pass the entire list including the header.|import csv\nprint([r['name'] for r in csv.DictReader(rows)])
+Large orders|Use csv.DictReader to sum the quantities that are at least 3. Print the sum.|Convert qty to int before comparing.|import csv\nprint(sum(int(r['qty']) for r in csv.DictReader(rows) if int(r['qty'])>=3))
+Combine duplicates|Use csv.DictReader to print a dictionary of total quantity for each name.|Accumulate with get and a default of zero.|import csv\nd={}\nfor r in csv.DictReader(rows):\n    k=r['name']\n    d[k]=d.get(k,0)+int(r['qty'])\nprint(d)
+@31 raw|'{"values":[3,7,5]}';'{}';'{"values":[]}';'{"values":[-1,4,0]}'
+Decode|Decode raw with json.loads. Print the values list or an empty list when missing.|Use get on the resulting dictionary.|import json\nprint(json.loads(raw).get("values",[]))
+Sensor range|Decode raw. Print the difference between largest and smallest reading, or None if no readings exist.|An empty list is false in a condition.|import json\na=json.loads(raw).get("values",[])\nprint(max(a)-min(a) if a else None)
+Build a summary|Decode raw and print a JSON object with count and total, using zero for missing values. Sort the keys.|Use json.dumps with sort_keys=True.|import json\na=json.loads(raw).get("values",[])\nprint(json.dumps({"count":len(a),"total":sum(a)},sort_keys=True))
+@32 raw|'2';'17';'0';'-6'
+Fix addition|Fix the TypeError so the program prints the numeric value plus 3.|Convert raw before adding.|print(int(raw)+3)|print(raw + 3)
+Fix a silent bug|Fix the starter so it prints twice the number, not repeated digits.|Look at the type before multiplying.|print(2*int(raw))|print(2*raw)
+Fix two errors|Print the label value= followed immediately by the square of the number. Fix both mistakes in the starter.|Use ** for a power and convert the answer to text.|print("value="+str(int(raw)**2))|answer = int(raw) ^ 2\nprint("value=" + answer)
+@33 raw|'10';'bad';'0';'-4'
+Handle text|Try converting raw to an integer. Print the number or invalid if conversion fails.|Catch ValueError only.|try: print(int(raw))\nexcept ValueError: print("invalid")
+Guard a ratio|Print 100 divided by the integer in raw. Print invalid for bad text and zero for a zero divisor.|Handle two distinct exception types.|try: print(100/int(raw))\nexcept ValueError: print("invalid")\nexcept ZeroDivisionError: print("zero")
+Always finish|Try to print the square root of the integer in raw. Print invalid for bad text or negatives. Always print done on its own final line using finally.|math.sqrt raises ValueError for negative inputs.|import math\ntry: print(math.sqrt(int(raw)))\nexcept ValueError: print("invalid")\nfinally: print("done")
+@34 x|49;50;51;0;100
+Pass boundary|Define passed(t) as t ≥ 50. Assert it passes 50, then print passed(x).|Keep the assertion outside the function.|def passed(t): return t>=50\nassert passed(50)\nprint(passed(x))
+Valid range|Define valid(t) for [0, 50]. Assert both endpoints pass and 51 fails. Print valid(x).|Use a chained comparison and assert not.|def valid(t): return 0<=t<=50\nassert valid(0)\nassert valid(50)\nassert not valid(51)\nprint(valid(x))
+Cap a score|Define cap(t) that limits a score to [0, 50]. Assert your rule works on −1, 25 and 51. Print the capped x and the amount removed from x.|Use min and max together. Compare the returned values to known answers.|def cap(t): return min(50,max(0,t))\nassert cap(-1)==0\nassert cap(25)==25\nassert cap(51)==50\nprint(cap(x),x-cap(x))
+@35 n|3;0;8;-2
+Entry point|Define main() to print n squared. Call it under the __main__ guard.|Check __name__ before calling.|def main(): print(n*n)\nif __name__=="__main__": main()
+Reusable rule|Define cube(x). In main(), print cube(n) and cube(n+1). Use a __main__ guard.|The helper should return a value.|def cube(x): return x**3\ndef main(): print(cube(n),cube(n+1))\nif __name__=="__main__": main()
+Script status|Define main(x) to print invalid and return 1 for a negative input, or print the sum from 1 to x and return 0 otherwise. Under the __main__ guard print the returned status after the message.|Print main(n) to display its return value on a second line.|def main(x):\n    if x<0:\n        print("invalid")\n        return 1\n    print(sum(range(1,x+1)))\n    return 0\nif __name__=="__main__": print(main(n))
+@36 xs,k|[2,3,4],2;[],3;[1,-1],0;[3,8],-1
+Pack arguments|Define total(*values). Print its sum after unpacking xs into the call.|Use * when calling as well as defining.|def total(*values): return sum(values)\nprint(total(*xs))
+Named scale|Define report(*values, scale=1) returning the scaled sum. Print the default result and the result with scale k.|Pass scale as a keyword.|def report(*values,scale=1): return sum(values)*scale\nprint(report(*xs),report(*xs,scale=k))
+Option map|Define calc(*values, **options) returning sum times scale plus bias. Use defaults 1 and 0. Print results with bias k alone and then with scale k and bias 2.|Use two get calls inside the function.|def calc(*values,**options): return sum(values)*options.get("scale",1)+options.get("bias",0)\nprint(calc(*xs,bias=k),calc(*xs,scale=k,bias=2))
+@37 x|16;0;-4;9
+Annotated square|Define square(n: int) with an integer return hint and print square(x).|Use -> int after the parameters.|def square(n:int)->int: return n*n\nprint(square(x))
+Root contract|Define a typed root(n) that raises ValueError for negatives. Print root(x) or invalid on failure.|Catch the error outside the function.|def root(n:int)->float:\n    if n<0: raise ValueError()\n    return n**0.5\ntry: print(root(x))\nexcept ValueError: print("invalid")
+Reciprocal root|Write a typed inverse_root(n) that raises ValueError for negatives and ZeroDivisionError at zero. Print 1/√x or the exception class name.|Use type(e).__name__ inside the handler.|def inverse_root(n:int)->float:\n    if n<0: raise ValueError()\n    return 1/n**0.5\ntry: print(inverse_root(x))\nexcept (ValueError,ZeroDivisionError) as e: print(type(e).__name__)
+@38 args|['--side','3'];['--side','4','--scale','2'];[];['--scale','3']
+Read an option|Use argparse to parse --side as an integer with default 1. Ignore unknown flags with parse_known_args and print the side.|Unpack the options and remaining tokens.|import argparse\np=argparse.ArgumentParser()\np.add_argument('--side',type=int,default=1)\no,_=p.parse_known_args(args)\nprint(o.side)
+Two options|Parse --side and --scale as integers, both defaulting to 1. Print their product.|Pass args to parse_args.|import argparse\np=argparse.ArgumentParser()\nfor k in ['--side','--scale']: p.add_argument(k,type=int,default=1)\no=p.parse_args(args)\nprint(o.side*o.scale)
+Scaled report|Use argparse with both integer defaults set to 1. Print perimeter and area of the square after scaling its side.|Find the product before squaring.|import argparse\np=argparse.ArgumentParser()\nfor k in ['--side','--scale']: p.add_argument(k,type=int,default=1)\no=p.parse_args(args)\ns=o.side*o.scale\nprint(4*s,s*s)
+@39 n|2;3;0;5
+Log an event|Create a logging.Logger with a StreamHandler for sys.stdout. Log n at warning level.|Pass n to log.warning.|import logging,sys\nlog=logging.Logger("run")\nlog.addHandler(logging.StreamHandler(sys.stdout))\nlog.warning(n)
+Filter events|Use a logger at INFO level. Log each integer from 1 to n at INFO for even numbers and DEBUG otherwise. Only even numbers should appear, one per line.|Set the threshold before the loop.|import logging,sys\nlog=logging.Logger("run",logging.INFO)\nlog.addHandler(logging.StreamHandler(sys.stdout))\nfor i in range(1,n+1):\n    if i%2: log.debug(i)\n    else: log.info(i)
+Format severity|Log n with the format LEVEL:number, choosing WARNING at zero and INFO otherwise. Use a logging.Formatter.|Use %(levelname)s and %(message)s in the format string.|import logging,sys\nlog=logging.Logger("run",logging.INFO)\nh=logging.StreamHandler(sys.stdout)\nh.setFormatter(logging.Formatter("%(levelname)s:%(message)s"))\nlog.addHandler(h)\nif n: log.info(n)\nelse: log.warning(n)
+@40 n|4;-2;0;7
+One check|Use unittest.TestCase().assertGreaterEqual to test n ≥ 0. Print True on success or False on AssertionError.|Wrap the assertion in try and except.|import unittest\ntry:\n    unittest.TestCase().assertGreaterEqual(n,0)\n    print(True)\nexcept AssertionError: print(False)
+Run a suite|Create a unittest.TestCase with one test for n being even. Run the suite and print the number of failures.|Use a TestResult object to collect failures.|import unittest as u\nclass T(u.TestCase):\n    def test_even(self): self.assertEqual(n%2,0)\nr=u.TestResult()\nu.defaultTestLoader.loadTestsFromTestCase(T).run(r)\nprint(len(r.failures))
+Boundary suite|Run two unittest tests for n ≥ 0 and n < 5. Print the number run, failures and overall success on one line.|Use two separate test methods.|import unittest as u\nclass T(u.TestCase):\n    def test_lo(self): self.assertGreaterEqual(n,0)\n    def test_hi(self): self.assertLess(n,5)\nr=u.TestResult()\nu.defaultTestLoader.loadTestsFromTestCase(T).run(r)\nprint(r.testsRun,len(r.failures),r.wasSuccessful())
+@41 x,y|3,4;-2,0;5,5
+Build a point|Define Point with attributes x and y. Create it with the given coordinates and print the sum of its attributes.|Use self in __init__.|class Point:\n    def __init__(self,x,y): self.x,self.y=x,y\np=Point(x,y)\nprint(p.x+p.y)
+Mirrored points|Create two Point instances for (x,y) and (−x,y). Print their squared distance.|Subtract corresponding attributes.|class Point:\n    def __init__(self,x,y): self.x,self.y=x,y\np,q=Point(x,y),Point(-x,y)\nprint((p.x-q.x)**2+(p.y-q.y)**2)
+Independent state|Define Point with a move(dx,dy) method. Create two independent points at (x,y). Move only the first by (y,−x). Print both coordinate pairs as tuples on one line.|Assign new coordinates to self inside move.|class Point:\n    def __init__(self,x,y): self.x,self.y=x,y\n    def move(self,dx,dy): self.x+=dx; self.y+=dy\np,q=Point(x,y),Point(x,y)\np.move(y,-x)\nprint((p.x,p.y),(q.x,q.y))
+@42 xs|[1,2,3];[-2,4,-5];[];[2,2]
+Count calls|Build a Counter class with tick() and use it once per element. Print the count.|Start each counter at zero.|class Counter:\n    def __init__(self): self.n=0\n    def tick(self): self.n+=1\nc=Counter()\nfor x in xs: c.tick()\nprint(c.n)
+Running state|Define an accumulator class with add(x). Print the list of totals after each call.|Return the updated state inside add.|class Acc:\n    def __init__(self): self.s=0\n    def add(self,x):\n        self.s+=x\n        return self.s\na=Acc()\nprint([a.add(x) for x in xs])
+Track a peak|Make a class that updates a running total and its highest value ever, both starting at 0. Print the final total and peak.|Take the maximum after each update.|class Meter:\n    def __init__(self): self.s=self.peak=0\n    def add(self,x):\n        self.s+=x\n        self.peak=max(self.s,self.peak)\nm=Meter()\nfor x in xs: m.add(x)\nprint(m.s,m.peak)
+@43 x|10;-3;0;2
+Offset reading|Define a Sensor whose read returns x. Inherit from it and override read to add 2 using super. Print the adjusted reading.|Call the parent read method first.|class Sensor:\n    def read(self): return x\nclass Fixed(Sensor):\n    def read(self): return super().read()+2\nprint(Fixed().read())
+Limit a reading|Extend Sensor to clamp a reading to [0,5] using super. Print the original and adjusted reading.|Use min and max.|class Sensor:\n    def read(self): return x\nclass Limit(Sensor):\n    def read(self): return min(5,max(0,super().read()))\nprint(Sensor().read(),Limit().read())
+Chain corrections|Create a Sensor and two successive subclasses. Double the original reading in the first and subtract 3 in the second using super. Print the three readings.|The second subclass inherits from the first.|class Sensor:\n    def read(self): return x\nclass A(Sensor):\n    def read(self): return 2*super().read()\nclass B(A):\n    def read(self): return super().read()-3\nprint(Sensor().read(),A().read(),B().read())
+@44 x,y|2,3;0,0;5,-1;7,7
+Field comparison|Define a Point dataclass and print whether Point(x,y) equals Point(y,x).|Generated equality compares matching fields.|from dataclasses import dataclass\n@dataclass\nclass Point:\n    x:int\n    y:int\nprint(Point(x,y)==Point(y,x))
+Copy a record|Use dataclasses.replace to change a copy of Point(x,y) to have x = y. Print the original x and copy’s x.|Pass the field name as a keyword.|from dataclasses import dataclass,replace\n@dataclass\nclass Point:\n    x:int\n    y:int\np=Point(x,y)\nq=replace(p,x=y)\nprint(p.x,q.x)
+Unique points|Create a frozen Point dataclass and print the size of a set containing (x,y), (y,x) and (0,0) as Points.|A frozen record with integer fields can be hashed.|from dataclasses import dataclass\n@dataclass(frozen=True)\nclass Point:\n    x:int\n    y:int\nprint(len({Point(x,y),Point(y,x),Point(0,0)}))
+@45 x,y|1,2;-1,3;0,0
+Add vectors|Define V with __add__. Add V(x,y) to itself and print the resulting coordinates.|Return a new vector.|class V:\n    def __init__(self,x,y): self.x,self.y=x,y\n    def __add__(self,v): return V(self.x+v.x,self.y+v.y)\nw=V(x,y)+V(x,y)\nprint(w.x,w.y)
+Vector difference|Define __sub__ for V. Subtract V(y,x) from V(x,y) and print the two coordinates.|Keep operand order consistent.|class V:\n    def __init__(self,x,y): self.x,self.y=x,y\n    def __sub__(self,v): return V(self.x-v.x,self.y-v.y)\nw=V(x,y)-V(y,x)\nprint(w.x,w.y)
+Dot operator|Implement __matmul__ as a dot product. Use @ to print the squared length of V(x,y) and its dot product with V(y,x).|Return a scalar from the method.|class V:\n    def __init__(self,x,y): self.x,self.y=x,y\n    def __matmul__(self,v): return self.x*v.x+self.y*v.y\nv=V(x,y)\nprint(v@v,v@V(y,x))
+@46 n|4;0;1;9
+Grid visits|Use nested loops to count and print the number of cells in an n by n grid.|Count one visit in the inner loop.|s=0\nfor i in range(n):\n    for j in range(n): s+=1\nprint(s)
+Triangular work|Count visits to the cells strictly below the diagonal using nested loops. Print the count.|Visit columns less than the current row.|s=0\nfor i in range(n):\n    for j in range(i): s+=1\nprint(s)
+Logarithmic growth|Count how many times integer division by 2 is needed to take n to zero. Print this count and n times the count.|Count loop executions, including the last division.|k=0\nx=n\nwhile x: x//=2; k+=1\nprint(k,k*n)
+@47 xs,t|[1,3,3,5],3;[2,4],1;[],5;[1,4],8
+Lower bound|Print the left insertion index of t in sorted xs.|bisect_left gives the first possible position.|from bisect import bisect_left\nprint(bisect_left(xs,t))
+Frequency|Use two binary searches to print the number of copies of t.|Subtract left bound from right bound.|from bisect import bisect_left,bisect_right\nprint(bisect_right(xs,t)-bisect_left(xs,t))
+Last match|Implement a binary search loop to print the last index equal to t or −1 when absent.|Keep searching right on equality. Save any match.|lo,hi=0,len(xs)\nans=-1\nwhile lo<hi:\n    m=(lo+hi)//2\n    if xs[m]<=t:\n        if xs[m]==t: ans=m\n        lo=m+1\n    else: hi=m\nprint(ans)
+@48 n|4;0;1;6
+Recursive sum|Define recursive f(n) for 1 + … + n with f(0)=0. Print f(n).|Reduce n by one each call.|def f(n): return n+f(n-1) if n else 0\nprint(f(n))
+Double factorial|Use recursion to print the product n(n−2)(n−4)… stopping before zero. For 0 print 1.|Stop at n ≤ 1.|def f(n): return 1 if n<=1 else n*f(n-2)\nprint(f(n))
+Count paths|Use recursion to print how many ways to climb n steps taking 1 or 2 at a time. Count the empty path once.|Add ways from the previous two steps. Treat negative steps as impossible.|def f(n):\n    if n<0: return 0\n    if n==0: return 1\n    return f(n-1)+f(n-2)\nprint(f(n))
+@49 a,b|[1,4],[2,3];[],[1,2];[1,1],[1,1];[-1,2,9],[0,3]
+Split point|Join the two lists and print its first and second halves on separate lines. Put any extra item on the right.|Use floor division for the midpoint.|x=a+b\nm=len(x)//2\nprint(x[:m])\nprint(x[m:])
+Merge halves|Merge sorted a and b using a loop. Print the sorted result without calling sorted or sort.|Move the smaller front and then append leftovers.|i=j=0\nc=[]\nwhile i<len(a) and j<len(b):\n    if a[i]<=b[j]: c.append(a[i]); i+=1\n    else: c.append(b[j]); j+=1\nprint(c+a[i:]+b[j:])
+Cross inversions|Use the sorted halves and a loop to count pairs (x,y) with x in a, y in b and x > y. Print the count.|If a[i] exceeds b[j], all remaining left entries do too.|i=j=s=0\nwhile i<len(a) and j<len(b):\n    if a[i]<=b[j]: i+=1\n    else: s+=len(a)-i; j+=1\nprint(s)
+@50 g|{0:[1,2],1:[3],2:[],3:[]};{0:[],1:[2],2:[3],3:[]};{0:[3],3:[0]};{0:[1],1:[0,2],2:[3],3:[]}
+Immediate neighbours|Print the sorted list of nodes one move from node 0.|Look up key 0.|print(sorted(g[0]))
+Reachable count|Search from 0 and print how many distinct nodes are reachable, including 0.|Mark visited nodes to stop cycles.|seen={0}\nq=[0]\nfor u in q:\n    for v in g[u]:\n        if v not in seen: seen.add(v); q.append(v)\nprint(len(seen))
+Shortest route|Use breadth-first search to print the shortest distance from 0 to 3, or −1 if unreachable.|Store a distance per node. Visit unseen neighbours in queue order.|from collections import deque\nq=deque([0])\nd={0:0}\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if v not in d: d[v]=d[u]+1; q.append(v)\nprint(d.get(3,-1))
+@51 n|7;0;1;9
+Fibonacci|Print F(n), starting with F(0)=0 and F(1)=1.|Update two slots together.|a,b=0,1\nfor i in range(n): a,b=b,a+b\nprint(a)
+Sequence table|Print a list of Fibonacci numbers from F(0) through F(n) inclusive.|Save each term before advancing.|a,b=0,1\nout=[]\nfor i in range(n+1): out.append(a); a,b=b,a+b\nprint(out)
+Minimum jumps|Print the minimum number of jumps of length 1, 3 or 4 needed to reach exactly n from 0.|Build a table starting at 0. At each position use the cheapest reachable predecessor plus one.|d=[0]\nfor i in range(1,n+1): d.append(1+min(d[i-j] for j in (1,3,4) if i>=j))\nprint(d[n])
+@52 xs|[3,4,5];[7];[];[-1,0,2,3]
+First item|Use next to print the first value or None if empty.|Give next a fallback.|print(next(iter(xs),None))
+Skip one|Use an iterator to consume the first item if present, then print the remaining items as a list.|The iterator remembers its position.|it=iter(xs)\nnext(it,None)\nprint(list(it))
+Pair successive values|Using one iterator, print consecutive non-overlapping pairs as tuples in a list. Use None for a missing partner.|Take the second element with next inside the loop.|it=iter(xs)\nprint([(x,next(it,None)) for x in it])
+@53 n|4;0;1;8
+Yield squares|Write a generator using yield to produce squares of 0 through n−1. Print the list.|The range stops before n.|def gen(n):\n    for i in range(n): yield i*i\nprint(list(gen(n)))
+Cumulative stream|Use yield to generate cumulative sums of 1 through n. Print the list.|Keep a running total in the generator.|def gen(n):\n    s=0\n    for i in range(1,n+1):\n        s+=i\n        yield s\nprint(list(gen(n)))
+Infinite sequence|Use yield to generate powers of two starting at 1 without a fixed upper limit. Print the sum of the first n values.|Use itertools.islice to bound consumption.|from itertools import islice\ndef gen():\n    x=1\n    while True:\n        yield x\n        x*=2\nprint(sum(islice(gen(),n)))
+@54 k,x|3,5;0,2;-2,4
+Multiplier|Write a closure scale(k) returning a function that multiplies by k. Print its result for x.|Return an inner function.|def scale(k):\n    def f(x): return k*x\n    return f\nprint(scale(k)(x))
+Make a line|Write a closure line(m,b). Print line(k,2)(x) and line(2,k)(x) using mt + b as the rule.|Capture two coefficients.|def line(m,b):\n    def f(t): return m*t+b\n    return f\nprint(line(k,2)(x),line(2,k)(x))
+Independent counters|Build two nonlocal counter closures starting at k and x, each adding 1 per call. Print successive calls to the first, second and first.|Each factory call needs independent state.|def make(n):\n    def inc():\n        nonlocal n\n        n+=1\n        return n\n    return inc\na,b=make(k),make(x)\nprint(a(),b(),a())
+@55 x|5;-3;0;7
+Double the return|Use a decorator to double the result of f(t)=t+1. Print f(x).|Call the original function first.|def double(f): return lambda t: 2*f(t)\n@double\ndef f(t): return t+1\nprint(f(x))
+Clamp output|Decorate f(t)=3t to keep its output in [0,10]. Print f(x).|Wrap the result in min and max.|def limit(f): return lambda t: max(0,min(10,f(t)))\n@limit\ndef f(t): return 3*t\nprint(f(x))
+Stack wrappers|Apply two decorators to the identity function, adding 2 first and then squaring. Print the result at x.|The decorator closest to the definition acts on the result first.|def sq(f): return lambda t:f(t)**2\ndef add(f): return lambda t:f(t)+2\n@sq\n@add\ndef f(t): return t\nprint(f(x))
+@56 n|3;7;11;6
+Local precision|Use localcontext and Decimal to print 1/n at 3 significant digits.|Set ctx.prec before dividing.|from decimal import localcontext,Decimal\nwith localcontext() as c:\n    c.prec=3\n    print(Decimal(1)/n)
+Restore precision|Calculate 1/n at 5 significant digits in a local context. Print the result then a Boolean showing the original precision was restored.|Save getcontext().prec before entering the block.|from decimal import *\np=getcontext().prec\nwith localcontext() as c:\n    c.prec=5\n    v=Decimal(1)/n\nprint(v,getcontext().prec==p)
+Nested precision|Use nested local contexts at 4, then 2 significant digits. Print 1/n before, inside and after the inner block on separate lines.|Compute the quotient again after the inner block closes.|from decimal import *\nwith localcontext() as c:\n    c.prec=4\n    print(Decimal(1)/n)\n    with localcontext() as d:\n        d.prec=2\n        print(Decimal(1)/n)\n    print(Decimal(1)/n)
+@57 n|5;0;3;9
+Area property|Make a Square with a side attribute and area property. Print its area at side n.|Use @property on the getter.|class Square:\n    @property\n    def area(self): return self.side**2\ns=Square()\ns.side=n\nprint(s.area)
+Recompute|Use a perimeter property to print the perimeter before and after increasing side n by 2.|Read the property twice on the same instance.|class Square:\n    @property\n    def perimeter(self): return 4*self.side\ns=Square()\ns.side=n\np=s.perimeter\ns.side+=2\nprint(p,s.perimeter)
+Constrained setter|Create a side property with a setter that clamps values below zero to zero. Assign n−4 and print side and its square.|Use a separate _side attribute for storage.|class Square:\n    @property\n    def side(self): return self._side\n    @side.setter\n    def side(self,v): self._side=max(v,0)\ns=Square()\ns.side=n-4\nprint(s.side,s.side**2)
+@58 name|'Unit';'Robot';'X'
+Dynamic type|Use type to construct a class named by name. Print the new class’s __name__.|Pass a name, tuple of bases and namespace.|C=type(name,(),{})\nprint(C.__name__)
+Label classes|Create a metaclass that installs an uppercase label for the supplied class name. Print the label.|Call your metaclass with name, (), {}.|class Meta(type):\n    def __new__(m,n,b,d):\n        d["label"]=n.upper()\n        return super().__new__(m,n,b,d)\nprint(Meta(name,(),{}).label)
+Class registry|Build a metaclass that records each newly created class name. Create classes name and name + "Model" then print the list in order.|Append inside __new__ and delegate to type.|names=[]\nclass Meta(type):\n    def __new__(m,n,b,d):\n        names.append(n)\n        return super().__new__(m,n,b,d)\nMeta(name,(),{})\nMeta(name+"Model",(),{})\nprint(names)
+@59 xs|[2,3];[-1,1,5];[]
+Await a sum|Define an async function that returns the sum of xs and print its awaited result.|The lab supports await at the top level.|async def total(): return sum(xs)\nprint(await total())
+Gather squares|Use asyncio.gather to run an async squaring function for each value and print the list in order.|Unpack the generated coroutines with *.|import asyncio\nasync def sq(x): return x*x\nprint(await asyncio.gather(*(sq(x) for x in xs)))
+Collect failures|Use asyncio.gather with return_exceptions=True. Each task should raise ValueError for a negative input or double it otherwise. Print a list with None for failures.|Replace exception objects after gathering.|import asyncio\nasync def job(x):\n    if x<0: raise ValueError()\n    return 2*x\nr=await asyncio.gather(*(job(x) for x in xs),return_exceptions=True)\nprint([None if isinstance(v,Exception) else v for v in r])
+@60 expr|'2+3*4';'5-1';'x**2 + x';'a*b + c/d'
+Outer operation|Parse expr with ast in eval mode. Print the outer operator class name.|Inspect body.op.|import ast\nprint(type(ast.parse(expr,mode='eval').body.op).__name__)
+Count operations|Use ast.walk to print the number of binary operations in expr.|Count instances of ast.BinOp.|import ast\nprint(sum(isinstance(t,ast.BinOp) for t in ast.walk(ast.parse(expr))))
+Find names|Parse expr and print a sorted list of distinct variable names without executing it.|Read id on ast.Name nodes.|import ast\nprint(sorted({t.id for t in ast.walk(ast.parse(expr)) if isinstance(t,ast.Name)}))
+@61 expr|'x+1';'x*y+x';'a-b/c';'42'
+Inspect loads|Compile expr in eval mode. Use dis.get_instructions to print how many LOAD_NAME instructions occur.|Inspect each opname.|import dis\nops=dis.get_instructions(compile(expr,'demo','eval'))\nprint(sum(i.opname=='LOAD_NAME' for i in ops))
+Read a frame’s inputs|Compile expr and use dis to print an ordered list of LOAD_NAME arguments including repeated names.|The argval field contains the resolved name.|import dis\nprint([i.argval for i in dis.get_instructions(compile(expr,'demo','eval')) if i.opname=='LOAD_NAME'])
+Operation report|Compile expr and use dis to print a dictionary counting each BINARY_OP symbol by its argrepr.|Scan the instructions in order and update a counter.|import dis\nd={}\nfor i in dis.get_instructions(compile(expr,"demo","eval")):\n    if i.opname=="BINARY_OP": d[i.argrepr]=d.get(i.argrepr,0)+1\nprint(d)
+@62 xs|[1,2];[];[7,8,9]
+Alias|Make an alias for xs. Append 0 through the alias and print xs.|Assignment shares the same list.|a=xs\na.append(0)\nprint(xs)
+Independent list|Make a shallow copy, append 0 to it and print xs then the copy on separate lines.|Use list.copy().|a=xs.copy()\na.append(0)\nprint(xs)\nprint(a)
+Nested lists|Wrap xs as a single row. Make a shallow and a deep copy. Append 1 to the original row, then print the shallow and deep copies on separate lines.|Use copy.deepcopy on the nested list.|from copy import deepcopy\na=[xs]\nb=a.copy()\nc=deepcopy(a)\na[0].append(1)\nprint(b)\nprint(c)
+@63 xs|[1,1,3,2];[];[4,4,4];[0,1,2]
+Cache results|Use functools.cache on a square function. Print the list of squares for xs.|A cached function is called like an ordinary one.|from functools import cache\n@cache\ndef f(x): return x*x\nprint([f(x) for x in xs])
+Count hits|Using a fresh cached square function, call it once per item. Print the hits and misses.|Inspect cache_info after the loop.|from functools import cache\n@cache\ndef f(x): return x*x\nfor x in xs: f(x)\nr=f.cache_info()\nprint(r.hits,r.misses)
+Eviction|Use functools.lru_cache with maxsize 2 on a square function. Process xs twice and print the hits, misses and final cache size.|Loop over xs + xs and inspect currsize.|from functools import lru_cache\n@lru_cache(maxsize=2)\ndef f(x): return x*x\nfor x in xs+xs: f(x)\nr=f.cache_info()\nprint(r.hits,r.misses,r.currsize)
+@64 xs|[2,3,4,31];[3,3,3];[-10,1,2,3,4]
+Median|Print the median of xs.|Import median from statistics.|from statistics import median\nprint(median(xs))
+Sensitive mean|Print the absolute distance between the mean and median.|Calculate both summaries over the same list.|from statistics import mean,median\nprint(abs(mean(xs)-median(xs)))
+Robust spread|Print the median absolute deviation from the median.|Find the median, calculate each absolute gap, then take their median.|from statistics import median\nm=median(xs)\nprint(median(abs(x-m) for x in xs))
+@65 xs|[0,None,3,6];[None,None];[4,0];[]
+Keep zeros|Print a list with only the None values removed.|Check identity rather than truth.|print([x for x in xs if x is not None])
+Observed average|Print the average of the known readings or None if all are missing.|Count only known values.|a=[v for v in xs if v is not None]\nprint(sum(a)/len(a) if a else None)
+Forward fill|Print a list replacing missing readings by the latest known value. Leave leading gaps as None.|Use a variable to keep the latest real measurement.|out=[]\nlast=None\nfor x in xs:\n    if x is not None: last=x\n    out.append(last)\nprint(out)
+@66 rows|[('A',6),('B',8),('A',7)];[('B',0),('B',2)];[]
+Count groups|Print the number of distinct group names.|Collect the first item of each row into a set.|print(len({k for k,x in rows}))
+Totals|Print a dictionary of sums by group.|Start each running sum at zero.|d={}\nfor k,x in rows: d[k]=d.get(k,0)+x\nprint(d)
+Group averages|Print a dictionary containing each group’s mean.|Collect the readings in lists before averaging.|d={}\nfor k,x in rows: d.setdefault(k,[]).append(x)\nprint({k:sum(v)/len(v) for k,v in d.items()})
+@67 A,v|[[0,-1],[1,0]],[2,3];[[2,0],[0,3]],[1,4];[[1,2],[3,4]],[-1,2]
+First projection|Print the dot product of the first row of A and v.|Pair corresponding entries.|print(sum(x*y for x,y in zip(A[0],v)))
+Transform|Print A times v as a list.|Take one dot product per row.|print([sum(x*y for x,y in zip(r,v)) for r in A])
+Repeated transformation|Apply A twice to v and print the resulting vector as a list.|Feed the first vector back into the same operation.|def f(v): return [sum(x*y for x,y in zip(r,v)) for r in A]\nprint(f(f(v)))
+@68 train,x|[1,5],7;[2,2],3;[1,2,3],0
+Centre|Print x minus the training mean.|Use the mean of train only.|from statistics import mean\nprint(x-mean(train))
+Standardise|Print the z-score of x using the population spread of train. Print 0 for zero spread.|Use statistics.pstdev.|from statistics import mean,pstdev\ns=pstdev(train)\nprint((x-mean(train))/s if s else 0)
+Two scalers|Print the min-max scaled x and its population z-score. Use 0 for either undefined result. Do not clamp extrapolated values.|For min-max scaling subtract the minimum and divide by the range.|from statistics import mean,pstdev\nr=max(train)-min(train)\ns=pstdev(train)\nprint((x-min(train))/r if r else 0,(x-mean(train))/s if s else 0)
+@69 text|'Rain, wind and rain';'Red red BLUE';'';'A b C'
+Tokenise|Print a list of lowercase words using the pattern [a-z]+.|Apply casefold before re.findall.|import re\nprint(re.findall('[a-z]+',text.casefold()))
+Vocabulary|Print a dictionary of word counts for lowercase [a-z]+ words.|Pass the token list to Counter and convert it to dict.|import re,collections\nprint(dict(collections.Counter(re.findall('[a-z]+',text.casefold()))))
+Most frequent|Print the most frequent lowercase [a-z]+ word. Break ties alphabetically. Print None for no words.|Sort by negative frequency and then by word.|import re,collections\nc=collections.Counter(re.findall('[a-z]+',text.casefold()))\nprint(min(c,key=lambda w:(-c[w],w)) if c else None)
+@70 a,b|'2024-02-28','2024-03-01';'2025-01-03','2025-01-03';'2025-01-05','2025-01-13'
+Elapsed days|Print the number of days from ISO date a to b.|Subtract parsed dates.|from datetime import date\nprint((date.fromisoformat(b)-date.fromisoformat(a)).days)
+Whole weeks|Print complete weeks and leftover days in the elapsed interval.|Use divmod with seven.|from datetime import date\nprint(*divmod((date.fromisoformat(b)-date.fromisoformat(a)).days,7))
+Weekdays|Count Monday through Friday inclusive of both endpoints. Print the count.|A date’s weekday() is less than 5 on workdays.|from datetime import date,timedelta\nd=date.fromisoformat(a)\ns=0\nwhile d<=date.fromisoformat(b):\n    s+=d.weekday()<5\n    d+=timedelta(days=1)\nprint(s)
+@71 rows|[(2,8),(3,10),(4,12),(5,15)];[(0,1),(1,3)];[(1,3),(2,5),(3,1)]
+Training labels|Hold out the final row. Print a list of training labels from column two.|Slice the rows before extracting labels.|print([y for x,y in rows[:-1]])
+Mean baseline|Print the mean of training labels, then the held-out label on one line.|Never use the last label in the mean.|from statistics import mean\nprint(mean(y for x,y in rows[:-1]),rows[-1][1])
+Leave one out|For each row use the mean of the remaining labels to predict its label. Print the mean absolute error of all these predictions.|Subtract the excluded label from the total each time.|from statistics import mean\nys=[y for x,y in rows]\ns=sum(ys)\nprint(mean(abs((s-y)/(len(ys)-1)-y) for y in ys))
+@72 xs,ys|[1,2,3],[3,5,7];[0,1,2],[4,3,1];[2,3],[1,1]
+Centre point|Print the mean of xs and the mean of ys.|The best-fit line passes through this point.|from statistics import mean\nprint(mean(xs),mean(ys))
+Fit a slope|Print the least-squares slope with an intercept.|Divide the sum of centred products by the sum of squared centred inputs.|from statistics import mean\nu,v=mean(xs),mean(ys)\nprint(sum((x-u)*(y-v) for x,y in zip(xs,ys))/sum((x-u)**2 for x in xs))
+Predict from data|Fit a line with intercept to the samples. Print its intercept and prediction at x = 6.|The intercept is mean y minus slope times mean x.|from statistics import mean\nu,v=mean(xs),mean(ys)\nm=sum((x-u)*(y-v) for x,y in zip(xs,ys))/sum((x-u)**2 for x in xs)\nb=v-m*u\nprint(b,m*6+b)
+@73 y,p|[2,6],[3,4];[1],[1];[3,7,5],[0,6,9]
+Absolute gaps|Print a list of absolute prediction errors.|Pair y and p.|print([abs(a-b) for a,b in zip(y,p)])
+Mean squared loss|Print the mean of squared errors.|Square before averaging.|print(sum((a-b)**2 for a,b in zip(y,p))/len(y))
+Error report|Print mean absolute error, root mean squared error and worst absolute error on one line.|Reuse a list of absolute gaps.|from statistics import mean\ne=[abs(a-b) for a,b in zip(y,p)]\nprint(mean(e),mean(x*x for x in e)**0.5,max(e))
+@74 scores,t|[0.8,0.7,0.4],0.7;[0.1,0.3],0.5;[],0.5;[0.9],0.8
+Decide|Print a Boolean list for scores at or above t.|Keep equality in the comparison.|print([s>=t for s in scores])
+Flag indices|Print the zero-based indices of flagged scores as a list.|Enumerate before filtering.|print([i for i,s in enumerate(scores) if s>=t])
+Review band|Print a list of labels. Use high for scores at least t, review for the interval [t/2,t), and low otherwise.|Test the higher boundary first.|print(["high" if s>=t else "review" if s>=t/2 else "low" for s in scores])
+@75 tp,fp,fn|6,2,4;0,0,3;0,2,0;3,0,0
+Precision|Print precision. Use 0 if undefined.|Divide by the total flagged.|print(tp/(tp+fp) if tp+fp else 0)
+Two metrics|Print precision and recall, using 0 for undefined values.|Recall counts missed positives in its denominator.|print(tp/(tp+fp) if tp+fp else 0,tp/(tp+fn) if tp+fn else 0)
+F1 score|Print the harmonic mean of precision and recall. Use 0 when either is zero or undefined.|An equivalent expression is 2TP divided by 2TP + FP + FN.|print(2*tp/(2*tp+fp+fn) if tp else 0)
+@76 xs|[1,3,8,10];[5,6,7];[1,1];[8,9]
+Assign clusters|Print a list of the nearest centre indices for centres 0 and 10. Break ties toward index 0.|The midpoint is 5.|print([0 if x<=5 else 1 for x in xs])
+Move centres|Start at 0 and 10. Print the list of two means after one update. Assign ties to the first centre and keep any empty centre unchanged.|Form left and right groups first.|from statistics import mean\na=[x for x in xs if x<=5]\nb=[x for x in xs if x>5]\nprint([mean(a) if a else 0,mean(b) if b else 10])
+Two rounds|Repeat assignment and centre updates twice from centres 0 and 10. Print the resulting list. Keep empty centres and favour index 0 on ties.|Recompute distances each round.|from statistics import mean\nc=[0,10]\nfor _ in range(2):\n    g=[[],[]]\n    for x in xs: g[min(range(2),key=lambda i:abs(c[i]-x))].append(x)\n    c=[mean(a) if a else m for a,m in zip(g,c)]\nprint(c)
+@77 xs|[1,2,4,6,7];[0,0,4];[3,8,1,0]
+Yesterday baseline|Use the previous value to predict the final one. Print the absolute error.|Compare the last two entries.|print(abs(xs[-1]-xs[-2]))
+Rolling means|For each day starting at index 2 predict its value with the previous two days’ average. Print the predictions as a list.|Exclude the prediction day.|print([sum(xs[i-2:i])/2 for i in range(2,len(xs))])
+Compare forecasts|From index 2 onwards compare yesterday and the previous two-day mean. Print both mean absolute errors in that order.|Use exactly the same forecast days for both models.|from statistics import mean\ni=range(2,len(xs))\nprint(mean(abs(xs[j]-xs[j-1]) for j in i),mean(abs(xs[j]-sum(xs[j-2:j])/2) for j in i))
+@78 q,r,v|1,2,4;0,-1,0;5,0,2
+Discount|Print reward r plus half of future value v.|Use discount 0.5.|print(r+0.5*v)
+One update|Print the new q after moving 20% toward r + 0.5v.|Multiply the target gap by 0.2.|print(q+0.2*(r+0.5*v-q))
+Terminal update|Apply two updates toward r + 0.5v and a final terminal update toward r alone. Use learning rate 0.2 throughout. Print final q.|Use the new q when computing the next gap.|for t in [r+v/2,r+v/2,r]: q+=0.2*(t-q)\nprint(q)
+@79 a|[[1,2,3],[4,5,6]];[[2],[3]];[[9,1]];[[0,1],[3,4]]
+Read shape|Print the number of rows and columns.|All arrays are rectangular and nonempty.|print(len(a),len(a[0]))
+Flatten|Print all entries as a single list in row order.|Iterate over rows first.|print([x for row in a for x in row])
+Transpose|Print the transpose as a list of lists.|Each original column becomes a row.|print([list(row) for row in zip(*a)])
+@80 x,w,b|[2,1],[3,-2],-5;[3,2],[1,4],1;[0],[1],0
+Weighted sum|Print the dot product of x and w.|Multiply paired entries.|print(sum(i*j for i,j in zip(x,w)))
+Activation|Add bias b to the dot product and print ReLU of the result.|Clamp negative results to zero.|z=sum(i*j for i,j in zip(x,w))+b\nprint(max(0,z))
+Two outputs|Print a list with two ReLU outputs. The first uses w, the second uses the reversed weights. Add b to each before activation.|Write a helper to avoid repeating the formula.|def neuron(v): return max(0,sum(i*j for i,j in zip(x,v))+b)\nprint([neuron(w),neuron(w[::-1])])
+@81 w,x,y|2,3,5;-1,2,0;3,2,6
+Squared loss|For prediction wx and target y print squared error.|Subtract before squaring.|print((w*x-y)**2)
+Weight derivative|Print the derivative of squared loss with respect to w.|Use the chain rule with inner derivative x.|print(2*(w*x-y)*x)
+Numerical check|Print the analytical gradient and a central difference estimate using step 0.001.|Evaluate loss at w + h and w − h, subtract and divide by 2h.|h=0.001\ndef loss(t): return (t*x-y)**2\nprint(2*(w*x-y)*x,(loss(w+h)-loss(w-h))/(2*h))
+@82 w,t|0,3;4,1;2,2
+Descent step|Print one update for loss (w−t)² with rate 0.25.|Subtract the rate times the derivative.|print(w-0.25*2*(w-t))
+Trace updates|Print a list of the three successive weights for the same loss and rate 0.25, excluding the start.|Append after each update.|out=[]\nfor _ in range(3):\n    w-=0.5*(w-t)\n    out.append(w)\nprint(out)
+Stop on tolerance|Use rate 0.25 and stop when the absolute gap from t is at most 0.01. Print the number of updates and final weight.|Test the gap before each update.|i=0\nwhile abs(w-t)>0.01:\n    w-=0.5*(w-t)\n    i+=1\nprint(i,w)
+@83 xs,k|[2,3,5,7,11],2;[1,2,3,4],4;[6],3;[],2
+Batch count|Print the number of batches of size k including a final partial batch.|Round the quotient upward.|print((len(xs)+k-1)//k)
+Build batches|Print a nested list of batches, keeping any partial batch.|Slice in increments of k.|print([xs[i:i+k] for i in range(0,len(xs),k)])
+Full batches only|Print a list of means for complete batches only, followed on a new line by the count of discarded samples.|Check batch length and compute the remainder.|print([sum(xs[i:i+k])/k for i in range(0,len(xs)-k+1,k)])\nprint(len(xs)%k)
+@84 row|[1,1,5,5];[5,4,2];[2];[0,1,0,1]
+Edge response|Print the list of next pixel minus current pixel across all neighbouring pairs.|Pair the row with its one-position shift.|print([b-a for a,b in zip(row,row[1:])])
+Smooth pixels|Print the list of three-pixel averages at all positions where a full window fits.|Use a slice of width 3.|print([sum(row[i:i+3])/3 for i in range(len(row)-2)])
+Padded filter|Pad with one zero at both ends. Print the list produced by sliding weights [1, −2, 1] across the padded row.|Each original pixel gives one output.|p=[0]+row+[0]\nprint([a-2*b+c for a,b,c in zip(p,p[1:],p[2:])])
+@85 d,angle|2,60;3,90;1,180;5,0
+Horizontal move|Print horizontal displacement for distance d at angle degrees.|Use cosine after converting to radians.|from math import cos,radians\nprint(d*cos(radians(angle)))
+New pose|Starting at (1,1), print x and y after moving distance d at angle degrees.|Add the projections to the starting coordinates.|from math import *\nt=radians(angle)\nprint(1+d*cos(t),1+d*sin(t))
+Two legs|From (0,0) move distance d at angle degrees, turn 90 degrees anticlockwise and move d again. Print final x and y.|Add both displacement vectors.|from math import *\na=radians(angle)\nb=a+pi/2\nprint(d*(cos(a)+cos(b)),d*(sin(a)+sin(b)))
+@86 grid,x,y|[[0,1,0],[0,0,0]],1,0;[[0,0],[0,1]],0,0;[[1]],-1,0;[[0,1,1]],2,1
+Map bounds|Print whether coordinate (x,y) is inside the rectangular grid.|Columns use x and rows use y.|print(0<=x<len(grid[0]) and 0<=y<len(grid))
+Free cell|Print True only if the point is inside and the cell equals 0.|Check bounds before looking up the cell.|print(0<=x<len(grid[0]) and 0<=y<len(grid) and grid[y][x]==0)
+Safe neighbours|Count free cells exactly one horizontal or vertical move from (x,y). Print the count even if the starting point is outside.|Test each of four candidates separately.|s=0\nfor a,b in [(x+1,y),(x-1,y),(x,y+1),(x,y-1)]:\n    if 0<=a<len(grid[0]) and 0<=b<len(grid) and grid[b][a]==0: s+=1\nprint(s)
+@87 goal,front|(4,2),[(2,1,3),(1,1,1)];(0,0),[(1,0,2),(0,1,2)];(2,3),[(3,2,1),(2,3,0),(1,1,5)]
+Estimate distance|Each entry is (x,y,cost). Print a list of Manhattan distances to goal.|Add the absolute coordinate differences.|a,b=goal\nprint([abs(x-a)+abs(y-b) for x,y,c in front])
+Rank scores|Print a list of A* scores in original order. Add cost to each Manhattan distance.|Include cost so far exactly once.|a,b=goal\nprint([c+abs(x-a)+abs(y-b) for x,y,c in front])
+Tie-breaking|Print candidates as a sorted list of (x,y,cost) tuples ranked by A* score, then by smaller remaining Manhattan distance, then x and y.|Return a tuple of ranking keys from the key function.|a,b=goal\ndef rank(p):\n    x,y,c=p\n    h=abs(x-a)+abs(y-b)\n    return c+h,h,x,y\nprint(sorted(front,key=rank))
+@88 x,z,p,r|10,12,4,1;0,3,1,1;4,2,0,3;1,0,3,0
+Sensor gain|Print the Kalman gain using prior variance p and sensor variance r. The sum is positive.|Divide p by the sum.|print(p/(p+r))
+Correct position|Print the corrected estimate and its updated variance.|Use gain times the reading gap, then multiply p by one minus gain.|k=p/(p+r)\nprint(x+k*(z-x),(1-k)*p)
+Repeated readings|Apply two identical readings z with unchanged r and no process noise. Print the final estimate and variance. Skip an update when both variances are zero.|Update p after each reading before computing the next gain.|for _ in range(2):\n    if p+r:\n        k=p/(p+r)\n        x+=k*(z-x)\n        p*=1-k\nprint(x,p)
+@89 x,t|0,8;4,1;3,3;-2,5
+One correction|Print the new position after moving halfway from x to t.|Add half of the gap.|print(x+0.5*(t-x))
+Closed loop|Print a list of positions after each of four steps with gain 0.5.|Recompute the error each time.|a=[]\nfor _ in range(4):\n    x+=0.5*(t-x)\n    a.append(x)\nprint(a)
+Limited motion|Run four steps with gain 0.5 but limit each signed move to [−1,1]. Print the list of positions.|Clamp the movement before adding it.|a=[]\nfor _ in range(4):\n    x+=max(-1,min(1,0.5*(t-x)))\n    a.append(x)\nprint(a)
+@90 a,b|0,90;90,0;45,-90;180,180
+Elbow position|For first link length 2 and angle a degrees print the elbow x and y.|Convert a to radians.|from math import *\nt=radians(a)\nprint(2*cos(t),2*sin(t))
+Tip position|Use lengths 2 and 1. Angles a and b are in degrees and b is relative to link one. Print tip x and y.|The second heading is a + b.|from math import *\nu,v=radians(a),radians(a+b)\nprint(2*cos(u)+cos(v),2*sin(u)+sin(v))
+Reach and orientation|For the same arm with lengths 2 and 1 print distance of the tip from the base, then the absolute direction of the second link in degrees normalised to [0,360).|Use hypot for distance and remainder for the angle.|from math import *\nu,v=radians(a),radians(a+b)\nprint(hypot(2*cos(u)+cos(v),2*sin(u)+sin(v)),(a+b)%360)
