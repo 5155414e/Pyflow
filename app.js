@@ -1,7 +1,7 @@
 'use strict';
 const $=(q,el=document)=>el.querySelector(q), $$=(q,el=document)=>[...el.querySelectorAll(q)];
 const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-const prose=v=>esc(v).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>');
+const prose=v=>String(v).split('\x60').map((s,i)=>i%2?'<code class="py-light">'+colour(s)+'</code>':esc(s)).join('');
 const icon=(n,s=18)=>'<svg class="ic" aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+(icons[n]||'')+'</svg>';
 const ib=(a,i,l,c='',size=18)=>'<button type="button" class="iconbtn '+c+'" data-act="'+a+'" title="'+l+'" aria-label="'+l+'">'+icon(i,size)+'</button>';
 const btn=(a,i,l,c='')=>'<button type="button" class="btn '+c+'" data-act="'+a+'">'+(i?icon(i,16):'')+l+'</button>';
@@ -35,7 +35,7 @@ function notify(s){$('#toast').textContent=s;$('#toast').classList.add('on');cle
 function go(dest){if(location.hash==='#'+dest)render();else location.hash=dest}
 const navLesson=()=>progress.resume?.startsWith('lesson/')?'#'+progress.resume:'#lesson/'+progress.last;
 function nav(){
- const navitems=[['lesson','book-open','Course'],['playground','square-terminal','Playground'],['projects','folder-open','Projects'],['resources','library','Resources']];
+ const navitems=[['lesson','book-open','Course'],['builder','workflow','Builder'],['playground','square-terminal','Playground'],['projects','folder-open','Projects'],['resources','library','Resources']];
  $('#header').innerHTML='<div class="headin">'+ib('menu','menu','Open menu','hamb',23)+'<a class="brand" href="'+navLesson()+'"><img src="mark.svg" width="39" height="39" alt="">Pyflow</a><nav>'+
  navitems.map(([name,i,s])=>'<a '+(page===name?'class="selected" aria-current="page"':'')+' href="'+(name==='lesson'?navLesson():'#'+name)+'">'+icon(i,18)+s+'</a>').join('')+
  '</nav><div class="tools"><button class="search" data-act="search" aria-label="Search lessons">'+icon('search')+'<span>Search lessons</span><kbd>'+(navigator.platform.includes('Mac')?'⌘':'Ctrl')+' K</kbd></button>'+ib('saved','bookmark','Saved lessons','saved',21)+'<button data-act="profile" aria-label="My progress" title="My progress" class="avatar">Q</button></div></div>';
@@ -46,7 +46,7 @@ function progressHTML(){
 }
 function sidebar(){
  const old=$('#side').scrollTop;
- $('#side').innerHTML='<div class="mobilelinks"><div>'+['Course','Playground','Projects','Resources'].map((s,i)=>'<a href="'+(i?'#'+s.toLowerCase():navLesson())+'">'+s+'</a>').join('')+'</div>'+ib('menu','x','Close menu')+'</div><div class="progress">'+progressHTML()+'</div>'+
+ $('#side').innerHTML='<div class="mobilelinks"><div>'+['Course','Builder','Playground','Projects','Resources'].map((s,i)=>'<a href="'+(i?'#'+s.toLowerCase():navLesson())+'">'+s+'</a>').join('')+'</div>'+ib('menu','x','Close menu')+'</div><div class="progress">'+progressHTML()+'</div>'+
  '<div class="coursehead">Course content'+ib('collapse','panel-left-close','Collapse sidebar','',17)+'</div><div class="sections">'+course.map((m,i)=>'<section class="module '+(i===activeModule?'open':'')+'"><button class="modhead '+(i===l.mi?'now':'')+'" data-act="module:'+i+'" aria-expanded="'+(activeModule===i)+'">'+icon(m.icon,18)+'<span>'+m.name+'</span>'+icon(i===activeModule?'chevron-up':'chevron-down',16)+'</button>'+
  (activeModule===i?'<div class="lessons">'+m.items.map(r=>'<a href="#lesson/'+r.slug+'" class="'+(r===l?'here ':'')+(done('done',r.slug)?'completed':'')+'" '+(r===l?'aria-current="page"':'')+'><i>'+(done('done',r.slug)?icon('check',12):'')+'</i><span>'+esc(r.title)+'</span>'+(passedCount(r.slug)>0&&passedCount(r.slug)<3?'<small class="fraction">'+passedCount(r.slug)+'/3</small>':'')+'</a>').join('')+'</div>':'')+'</section>').join('')+'</div>';
  $('#side').scrollTop=old;
@@ -115,7 +115,7 @@ function testTable(rows,title,selectable=false){
  const header='<thead><tr><th scope="col">'+title+'</th><th scope="col">Expected output</th><th scope="col" class="actual">Your output</th></tr></thead>';
  const body=rows.map(([input,expected],i)=>{
   const radio=selectable?'<input type="radio" name="testInput" aria-label="Test '+(i+1)+'" value="'+i+'"'+(i===0?' checked':'')+'>':'';
-  const pair='<div class="caseinput">'+radio+'<pre>'+esc(input)+'</pre></div>';
+  const pair='<div class="caseinput">'+radio+(title==='Program input'?'<pre>'+esc(input)+'</pre>':'<pre class="py-light">'+colour(input)+'</pre>')+'</div>';
   return '<tr><td>'+pair+'</td><td class="expectedcell"><pre>'+outputText(expected)+'</pre></td><td class="actual"></td></tr>'
  }).join('');
  return '<div class="cases'+(selectable?' selectable':'')+'" id="cases" tabindex="-1"><table aria-label="Test cases">'+header+'<tbody>'+body+'</tbody></table></div>'
@@ -153,7 +153,7 @@ function practiceView(){
  const fields=testTable(p.cases.map(c=>[c.init||c.stdin.trimEnd(),c.expected]),first.init?'Provided variables':'Program input',true);
  return '<div class="programtop"><h2>'+icon('code-xml',22)+'Practice <span class="pc-count">'+n+' / 3</span></h2>'+savedLabel()+'</div>'+levelNav()+
  '<div class="programdesc"><h3>'+esc(p.title)+'</h3><p>'+prose(p.task)+'</p></div>'+fields+
- '<p class="tipline">'+icon('info',15)+(first.init?'Use the variables shown. They are already set.':'Read the value with input().')+' Select a row to run that test. Choose Check program to test every row.</p>'+
+ '<div class="practice-start"><p class="tipline">'+icon('info',15)+(first.init?'Use the variables shown. They are already set.':'Read the value with input().')+' Select a row to run that test. Choose Check program to test every row.</p>'+btn('practicebuilder','workflow','Build with flowchart','quiet')+'</div>'+
  editor('level-'+tier+'-'+l.slug,p.starter,first.stdin,'practice')+
  '<div id="results" aria-live="polite">'+(doneHere?'<div class="passedrow"><strong>'+icon('circle-check',17)+' '+levelNames[tier]+' passed</strong>'+successLink()+'</div>':'')+'</div>'+
  '<details class="hint"><summary>'+icon('lightbulb')+'Show a hint'+icon('chevron-down')+'</summary><p>'+prose(p.hint)+'</p></details><div id="reference">'+(doneHere?referenceView():'')+'</div>'+
@@ -207,36 +207,30 @@ function lessonFooter(){
  const action=n===3?'<strong class="good">'+icon('circle-check')+' Completed</strong>'+(next?'<a class="btn primary" href="#lesson/'+next.slug+'">Next lesson</a>':'<a class="btn primary" href="#projects">Explore projects</a>'):'<span class="requirement">'+n+' of 3 programs passed</span><a class="btn primary" data-act="jump" href="'+programLink(l,n)+'">'+(tab==='practice'&&tier===n?'Back to program':(n?'Continue ':'Start ')+levelNames[n])+'</a>';
  return '<div class="footer">'+(prev?'<a class="prev" href="#lesson/'+prev.slug+'">Previous lesson</a>':'')+action+'</div>';
 }
-function colour(text){
- const pattern=/(#[^\n]*|(?:[rfb])?"(?:\\.|[^"\\\n])*"?|(?:[rfb])?'(?:\\.|[^'\\\n])*'?|\b(?:def|and|or|break|else|elif|if|pass|try|return|with|as|raise|class|finally|continue|for|except|import|while|from|in|not|is|yield|global|lambda|match|case|async|await|nonlocal)\b|\b(?:print|input|sum|range|int|super|float|str|list|min|max|abs|round|True|False|None|len|dict|type|enumerate|zip|open|set|sorted|next|iter|bool|map|filter)\b|\b\d+\.?\d*\b|[=+\-*\/%><]+)/g;
- return text.split(pattern).map((v,i)=>i%2?'<span class="tok-'+(v[0]==='#'?'comment':/['"]/.test(v)?'string':/^\d/.test(v)?'num':/^[=+*\/%><-]/.test(v)?'op':/^(print|input|sum|range|int|super|float|str|list|min|max|abs|round|True|False|None|len|dict|type|enumerate|zip|open|set|sorted|next|iter|bool|map|filter)$/.test(v)?'func':'keyword')+'">'+esc(v)+'</span>':esc(v)).join('')
+let codeView=null;
+function colour(text){return PyEditor.paint(String(text))}
+function editbar(){
+ return '<div class="editbar"><div>'+ib('ed:undo','undo-2','Undo','',16)+ib('ed:redo','redo-2','Redo','',16)+'<i></i>'+
+ btn('ed:outdent','indent-decrease','Outdent','indentbutton')+btn('ed:indent','indent-increase','Indent','indentbutton')+
+ ib('ed:comment','message-square','Toggle comment','remark',16)+'</div><span class="cursor-pos"></span><span class="edspaces">Spaces: 4</span></div>'
 }
+function codePosition(n,col){const f=$('.cursor-pos');if(f)f.textContent='Ln '+n+', Col '+col}
 const python='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 32 32"><path fill="#77baff" d="M7 5Q7 1 16 1t8 5v6q0 4-5 4h-8q-5 0-5 6v2H4Q0 24 0 16t5-8h11V7H7Z"/><circle cx="11" cy="4.7" r="1.4" fill="#171c2a"/><path fill="#ffcf54" d="M25 27q0 4-9 4t-8-5v-6q0-3 5-3h8q5 0 5-6V8h2q4 0 4 8t-5 8H16v1h9Z"/><circle cx="21" cy="27.5" r="1.4" fill="#171c2a"/></svg>';
 function editor(key,def,stdin='',type='python'){
  editorKey=key;editorDefault=def;mode=type;
  const code=draft[key]??def;const size=Math.min(19,Math.max(type==='lab'?15:type==='project'?9:type==='practice'?6:4,code.split('\n').length+1));
  const comparison=type==='practice'?'<section class="targetpanel" aria-live="polite">'+expectedPanel(0)+'</section>':'';
  const label=type==='practice'?levelNames[tier].toLowerCase()+'.py':type==='lab'?'playground.py':type==='project'?project.slug+'.py':'example.py';
- return '<div class="editor '+(type==='project'?'project-editor':type)+'" style="--rows:'+size+'"><div class="edtop"><div>'+python+'<span>'+label+'</span></div><div class="edtools">'+ib('reset','rotate-ccw','Reset code','',16)+ib('copy','copy','Copy code','',16)+btn('trace','list-tree','Trace','tracebtn')+btn('run','play','Run code','run')+'</div></div><div class="split"><div class="source"><div class="nums"><pre></pre></div><div class="src"><pre aria-hidden="true" id="syntax"></pre><textarea id="code" aria-label="Python code" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" wrap="off">'+esc(code)+'</textarea></div></div><div class="console">'+comparison+'<div>'+icon('terminal',16)+(type==='practice'?'Your output':'Output')+'</div><pre aria-live="polite" id="out"><span>Run code to see the result</span></pre></div></div>'+
+ return '<div class="editor '+(type==='project'?'project-editor':type)+'" style="--rows:'+size+'"><div class="edtop"><div>'+python+'<span>'+label+'</span></div><div class="edtools">'+ib('reset','rotate-ccw','Reset code','',16)+ib('copy','copy','Copy code','',16)+btn('trace','list-tree','Trace','tracebtn')+btn('run','play','Run code','run')+'</div></div><div class="split"><div class="code-half"><div class="source cm-host"></div><textarea id="code" hidden>'+esc(code)+'</textarea>'+editbar()+'</div><div class="console">'+comparison+'<div>'+icon('terminal',16)+(type==='practice'?'Your output':'Output')+'</div><pre aria-live="polite" id="out"><span>Run code to see the result</span></pre></div></div>'+
  '<details class="stdin" '+(type==='practice'?'hidden ':'')+(stdin||inputs[key]?'open':'')+'><summary>'+icon('keyboard',16)+'Program input'+icon('chevron-down',15)+'</summary><textarea id="input" aria-label="Program input, one answer per line" placeholder="One answer per input() call" rows="2">'+esc(inputs[key]??stdin)+'</textarea></details></div><div id="tracer" hidden></div>'+
  (type==='practice'||type==='project'?'<div class="checkrow">'+btn('check','check-check',type==='project'?'Run tests':'Check program','primary')+'<div id="verdict" role="status"></div></div>':'')
 }
-function syncCode(){
- const ta=$('#code');if(!ta)return;
- $('#syntax').innerHTML=colour(ta.value)+'\n';$('.nums pre').textContent=ta.value.split('\n').map((_,i)=>i+1).join('\n');
- syncScroll();
-}
-function syncScroll(){const ta=$('#code');$('#syntax').style.transform='translate('+-ta.scrollLeft+'px,'+-ta.scrollTop+'px)';$('.nums pre').style.transform='translateY('+-ta.scrollTop+'px)'}
-function changeCode(){clearTrace();drawResults(null);draft[editorKey]=$('#code').value;save('draft',draft);if(mode==='practice'||mode==='project'){rememberRoute();tracking.record('draft:'+editorKey,draft[editorKey])}if($('#results'))$('#results').innerHTML='';syncCode();if($('#verdict'))$('#verdict').innerHTML='';if(!running)$('#out').innerHTML='<span>Run code to see the result</span>';$('#out').className=''}
+function changeCode(){clearTrace(true);drawResults(null);draft[editorKey]=$('#code').value;save('draft',draft);if(mode==='practice'||mode==='project'){rememberRoute();tracking.record('draft:'+editorKey,draft[editorKey])}if($('#results'))$('#results').innerHTML='';if($('#verdict'))$('#verdict').innerHTML='';if(!running)$('#out').innerHTML='<span>Run code to see the result</span>';$('#out').className=''}
 function editorEvents(){
- let ta=$('#code');if(!ta)return;
- caseEvents();syncCode();ta.oninput=changeCode;ta.onscroll=syncScroll;$('#input').oninput=e=>{inputs[editorKey]=e.target.value;save('inputs',inputs)};
- ta.onkeydown=e=>{
- if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();return}
- if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey||e.key==='Enter'&&!e.shiftKey){
- e.preventDefault();let before=ta.value.substring(0,ta.selectionStart).split('\n').pop();
- ta.setRangeText(e.key==='Tab'?'    ':'\n'+before.match(/^ */)[0]+(before.trimEnd().endsWith(':')?'    ':''),ta.selectionStart,ta.selectionEnd,'end');changeCode();
- }};
+ const ta=$('#code');if(!ta)return;
+ caseEvents();
+ codeView=PyEditor.mount($('.source'),ta.value,{position:codePosition,run:()=>run(),change:text=>{ta.value=text;changeCode()}});
+ $('#input').oninput=e=>{inputs[editorKey]=e.target.value;save('inputs',inputs)};
 }
 function kill(){clearTimeout(runTimeout);worker?.terminate();worker=null;running=false}
 function run(check=false,trace=false){
@@ -283,11 +277,11 @@ function run(check=false,trace=false){
   assessProgram(report,code);
  }
  };
- worker.postMessage({code,selected,stdin:example?.stdin??stdin,init:example?.init,cases:check?task?.cases:undefined,features:task?.features,strict:task?.strict,trace,tests:mode==='project'&&check?project.tests:[]})
+ worker.postMessage({code,selected,stdin:example?.stdin??stdin,init:mode==='builder'?Builder.init():example?.init,cases:check?task?.cases:undefined,features:task?.features,strict:task?.strict,trace,tests:mode==='project'&&check?project.tests:[]})
  }catch(e){abort('Unable to start Python. '+e.message)}
 }
 let tracePos=0,traceStates=[],traceLines=[];
-function clearTrace(){let el=$('#tracer');if(el){el.hidden=true;el.innerHTML=''}traceStates=[]}
+function clearTrace(fromTyping=false){if(traceStates.length&&!fromTyping)codeView?.mark([]);let el=$('#tracer');if(el){el.hidden=true;el.innerHTML=''}traceStates=[]}
 function openTrace(states,code){
  if(!states?.length)return;
  traceStates=states.slice(0,120);traceLines=code.split('\n');
@@ -299,12 +293,13 @@ function openTrace(states,code){
 function traceStep(pos){
  if(pos<0||pos>=traceStates.length)return;
  tracePos=pos;const [num,fn,ev,vars]=traceStates[pos],names=Object.entries(vars);
+ if(page==='builder')Builder.follow(num);else codeView?.mark([num],true);
  $('#seek').value=pos+1;$('#trcount').textContent=(pos+1)+' / '+traceStates.length;
  $('[data-act=traceprev]').disabled=pos===0;$('[data-act=tracenext]').disabled=pos===traceStates.length-1;
  const label=ev==='line'?'Before line '+num:ev==='exception'?'Exception at line '+num:'Leaving '+(fn==='<module>'?'the script':'this call');
- $('#traceView').innerHTML='<div class="trline">'+esc(label)+' · '+esc(fn==='<module>'?'main program':fn)+'</div><pre>'+colour(traceLines[num-1]||'')+'</pre><div class="trvars">'+(names.map(([name,val])=>'<code>'+esc(name)+' = '+esc(val)+'</code>').join('')||'<span>No values to display yet</span>')+'</div>';
+ $('#traceView').innerHTML='<div class="trline">'+esc(label)+' · '+esc(fn==='<module>'?'main program':fn)+'</div><pre>'+colour(traceLines[num-1]||'')+'</pre><div class="trvars">'+(names.map(([name,val])=>'<code class="py-light">'+colour(name+' = '+val)+'</code>').join('')||'<span>No values to display yet</span>')+'</div>';
 }
-function playground(){return '<div class="page"><h1>Playground</h1><p>Write and run Python 3.12 in your browser. Your draft stays on this device.</p>'+heading('square-terminal','Python editor',btn('download','download','Save .py','border'))+editor('lab','x = 5\nprint(x ** 2)\n','','lab')+'<p class="muted">Use Ctrl or ⌘ + Enter to run. Program input takes one answer per line. Each run starts with fresh variable names. Files are temporary.</p><details class="hint"><summary>'+icon('info')+'What can I run?'+icon('chevron-down')+'</summary><p>The lab uses Pyodide, a browser build of CPython. The first run downloads about 14 MB. Use short, trusted scripts and the included standard library. Runs stop after eight seconds. For PyTorch, plotting, large datasets and other external libraries, use a local Python environment.</p></details></div>'}
+function playground(){return '<div class="page"><h1>Playground</h1><p>Write and run Python 3.12 in your browser. Your draft stays on this device.</p>'+heading('square-terminal','Python editor',btn('download','download','Save .py','border'))+editor('lab','x = 5\nprint(x ** 2)\n','','lab')+'<p class="muted">Use Tab to indent, Shift + Tab to outdent and Ctrl or ⌘ + Enter to run. Program input takes one answer per line. Each run starts with fresh variable names. Files are temporary.</p><details class="hint"><summary>'+icon('info')+'What can I run?'+icon('chevron-down')+'</summary><p>The lab uses Pyodide, a browser build of CPython. The first run downloads about 14 MB. Use short, trusted scripts and the included standard library. Runs stop after eight seconds. For PyTorch, plotting, large datasets and other external libraries, use a local Python environment.</p></details></div>'}
 function projectsPage(){
  if(!project)return '<div class="page"><h1>Projects</h1><p>Build something from scratch. Each project includes a plan, a starter file and tests for your solution.</p><div class="grid">'+projects.map(p=>'<a class="project" href="#projects/'+p.slug+'"><div><i>'+icon(p.icon,24)+'</i><span>'+(done('projects',p.slug)?'Completed':p.level)+'</span></div><h3>'+p.name+'</h3><p>'+p.desc+'</p><b>'+p.tests.length+' tests</b></a>').join('')+'</div></div>';
  const p=project;
@@ -317,10 +312,11 @@ function resourcesPage(){
  return '<div class="page resources"><h1>Resources</h1><p>Use these readings alongside the lessons. The examples here are original, small exercises designed for a maths-first introduction.</p>'+heading('book-open','The official Python tutorial')+'<div class="ref">'+link(tutorial+'index.html','The Python Tutorial')+'<p>Begin with the browser lab if this is your first time programming. The official tutorial assumes some programming experience. It tracks the latest Python 3 release, while the lab uses Python 3.12.</p><div class="doclinks">'+Object.keys(docs).map(d=>link(tutorial+docs[d][0]+'.html',d+'. '+docs[d][1])).join('')+'</div></div>'+
  heading('workflow','Flowchart symbols')+'<div class="ref">'+link('https://qualifications.pearson.com/content/dam/pdf/GCSE/Computer%20Science/2016/teaching-and-learning-materials/Hodder-education-sample-chapter.pdf#page=11','Basic elements of flowcharts')+'<p>Start at the oval and follow the arrowheads. At a diamond choose one labelled path. A return arrow brings you back to a loop test. A dot joins paths before the next step.</p></div>'+
  heading('library','GitHub reading list')+sources.map(([id,name,repo,desc])=>'<div class="ref">'+sourceLink(id)+'<p>'+desc+'</p>'+(id==='b'?link('https://dabeaz-course.github.io/practical-python/','Published course notes'):id==='h'?link('https://docs.pytorch.org/tutorials/beginner/basics/intro.html','PyTorch quickstart'):id==='i'?link('https://atsushisakai.github.io/PythonRobotics/','Robotics textbook'):'')+'</div>').join('')+
- heading('info','About the lab')+'<p>Pyflow covers selected concepts from the tutorial and the repositories above. It does not reproduce entire repositories. Deep learning and robotics lessons use small Python models to explain the maths. For the full frameworks, follow the linked guides.</p><p>Code runs in a browser worker. Keep personal information out of examples and only run code you trust. Program progress, practice and project drafts, bookmarks, quiz results, playground and lesson examples are saved in this browser. This GitHub Pages version does not sync between devices.</p><details class="hint"><summary>Open-source credits'+icon('chevron-down')+'</summary><p>'+link('https://github.com/pyodide/pyodide/tree/0.27.7','Pyodide 0.27.7 source')+' '+link('https://github.com/python/cpython/tree/3.12','Python 3.12 source')+'</p>'+['pyodide','python','icons','manrope','inter','mono'].map(s=>link('licenses/'+s+'.txt',s+' licence')).join('')+'</details></div>'
+ heading('info','About the lab')+'<p>Pyflow covers selected concepts from the tutorial and the repositories above. It does not reproduce entire repositories. Deep learning and robotics lessons use small Python models to explain the maths. For the full frameworks, follow the linked guides.</p><p>The <a href="#builder" class="quiet">flowchart builder</a> writes four spaces for each new level. Tap a + to insert an instruction. Choose Edit Python to change the code directly or use the indent and outdent controls. Functions and other advanced statements can stay together as one block.</p><p>Code runs in a browser worker. Keep personal information out of examples and only run code you trust. The flowchart builder saves drafts in this browser. Program progress, practice and project drafts, bookmarks, quiz results, playground and lesson examples are saved in this browser. This GitHub Pages version does not sync between devices.</p><details class="hint"><summary>Open-source credits'+icon('chevron-down')+'</summary><p>'+link('https://github.com/pyodide/pyodide/tree/0.27.7','Pyodide 0.27.7 source')+' '+link('https://github.com/python/cpython/tree/3.12','Python 3.12 source')+'</p>'+['pyodide','python','codemirror','icons','manrope','inter','mono'].map(s=>link('licenses/'+s+'.txt',s+' licence')).join('')+'</details></div>'
 }
 function closeMenu(){document.body.classList.remove('menu')}
 function hideModal(){
+ if(page==='builder')Builder.clearModal();
  if(dialog.open)dialog.close();
  const flow=$('.flow',dialog);if(flow){$('#flowph')?.replaceWith(flow);$('.exp',flow).innerHTML=icon('maximize-2',17);$('.exp',flow).title='Expand flowchart';$('.exp',flow).setAttribute('aria-label','Expand flowchart')}
  dialog.className='';dialog.innerHTML='';
@@ -345,9 +341,12 @@ function rememberRoute(){
  }
 }
 function render(silent=false){
+ if(silent&&page==='builder'&&location.hash==='#builder'&&$('#buildpage')){sidebar();return}
+ codeView?.destroy();codeView=null;
+ if(page==='builder')Builder.unmount();
  hideModal();closeMenu();stopFlow();flowIndex=-1;if(running)kill();
  const [route,slug,t,level]=location.hash.slice(1).split('/');
- page=['projects','playground','resources'].includes(route)?route:'lesson';
+ page=['projects','builder','playground','resources'].includes(route)?route:'lesson';
  l=lessons.find(x=>x.slug===(page==='lesson'&&slug?slug:progress.last))||lessons[0];
  project=page==='projects'?projects.find(x=>x.slug===slug):null;
  current=project||l;
@@ -360,10 +359,11 @@ function render(silent=false){
  if(!silent)rememberRoute();
  save('progress',progress);
  document.body.classList.toggle('wide',page!=='lesson');
+ document.body.classList.toggle('building',page==='builder');
  nav();sidebar();
- $('#main').innerHTML=({lesson:lessonPage,playground,projects:projectsPage,resources:resourcesPage}[page])();
+ $('#main').innerHTML=({lesson:lessonPage,builder:Builder.page,playground,projects:projectsPage,resources:resourcesPage}[page])();
  document.title=(page==='lesson'?l.title:project?.name||page[0].toUpperCase()+page.slice(1))+' · Pyflow';
- editorEvents();if(!silent)window.scrollTo(0,0);
+ if(page==='builder')Builder.mount();else editorEvents();if(!silent)window.scrollTo(0,0);
  if(page==='lesson'){
   const side=$('#side'),r=$('.here');
   if(r&&side.clientHeight){const pos=r.getBoundingClientRect().top-side.getBoundingClientRect().top;if(pos<0||pos+r.offsetHeight>side.clientHeight-30)side.scrollTop+=pos-180;}
@@ -393,6 +393,8 @@ document.addEventListener('click',e=>{
  case 'profile':profile();break;
  case 'sync':b.disabled=true;b.textContent='Checking…';tracking.pull().finally(()=>{if(b.isConnected&&dialog.open){if(!running)render(true);profile()}});break;
  case 'choice':attempts[l.slug]=n;if(n===1)mark('quiz',l.slug);$('article').innerHTML=quizView();$('.feedback').scrollIntoView({block:'nearest'});break;
+ case 'practicebuilder':Builder.practice();break;
+ case 'openbuilder':Builder.openExample(current);break;
  case 'play':playFlow();break;
  case 'step':inspectStep(n);break;
  case 'forwardstep':showStep(Math.min(flowIndex+1,chart.frames.length-1));break;
@@ -400,8 +402,9 @@ document.addEventListener('click',e=>{
  case 'endflow':showStep(-1);break;
  case 'expand':expandFlow();break;
  case 'fit':toggleFlowFit(b);break;
- case 'send':if(draft.lab&&draft.lab!==$('#code').value){modal('Replace playground draft?','<p>The example will replace your current playground code. Your lesson draft is kept separately.</p><div class="actions">'+btn('close','','Cancel','border')+btn('replace','','Replace draft','primary')+'</div>');break}
+ case 'send':if(draft.lab&&draft.lab!==$('#code').value){modal('Replace playground draft?','<p>This replaces the code and input in your playground. The original stays in its own workspace.</p><div class="actions">'+btn('close','','Cancel','border')+btn('replace','','Replace draft','primary')+'</div>');break}
  case 'replace':draft.lab=$('#code').value;inputs.lab=$('#input').value;save('inputs',inputs);save('draft',draft);go('playground');break;
+ case 'ed':codeView?.action(val);break;
  case 'run':run();break;
  case 'trace':if(!running)run(false,true);break;
  case 'traceprev':traceStep(tracePos-1);break;
@@ -413,8 +416,8 @@ document.addEventListener('click',e=>{
  case 'copylab':copyText(extensionLabs[l.slug][4]);break;case 'copyanswer':copyText(current.solution);break;
  case 'reset':if($('#code').value===editorDefault&&$('#input').value===(mode==='lab'?'':current.stdin||'')){notify('Already at the starting code');break}
  modal('Reset code?','<p>This will replace your changes with the original code and input.</p><div class="actions">'+btn('close','','Cancel','border')+btn('doreset','rotate-ccw','Reset code','primary')+'</div>');break;
- case 'doreset':hideModal();if(running)run();$('#code').value=editorDefault;$('#input').value=mode==='lab'?'':current.stdin||'';$('#input').dispatchEvent(new Event('input'));changeCode();notify('Code reset');break;
- case 'download':{let url=URL.createObjectURL(new Blob([$('#code').value],{type:'text/plain'}));let a=document.createElement('a');a.href=url;a.download='playground.py';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);break}
+ case 'doreset':hideModal();if(running)run();$('#code').value=editorDefault;codeView?.set(editorDefault);$('#input').value=mode==='lab'?'':current.stdin||'';$('#input').dispatchEvent(new Event('input'));changeCode();notify('Code reset');break;
+ case 'download':{let url=URL.createObjectURL(new Blob([$('#code').value],{type:'text/plain'}));let a=document.createElement('a');a.href=url;a.download=page==='builder'?'flowchart.py':'playground.py';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);break}
  }
 });
 dialog.addEventListener('cancel',e=>{e.preventDefault();hideModal()});
@@ -424,6 +427,6 @@ document.addEventListener('keydown',e=>{
  }
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}
  if(e.key==='Escape')closeMenu();
- if(e.key==='/'&&!dialog.open&&!e.target.closest('textarea,input')){e.preventDefault();search()}
+ if(e.key==='/'&&!dialog.open&&!e.target.closest('textarea,input,[contenteditable],.cm-editor,select')){e.preventDefault();search()}
 });
 window.addEventListener('hashchange',()=>render());tracking.start();

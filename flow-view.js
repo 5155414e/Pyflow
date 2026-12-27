@@ -58,7 +58,7 @@ function flowchart(){
  return '<section class="flow" aria-label="Interactive flowchart"><div class="flowtop"><h2>'+icon('workflow',21)+'How it works</h2><div>'+btn('fit','','Zoom in','border fc-fit')+btn('play','play','Play flow','flowplay')+ib('expand','maximize-2','Expand flowchart','exp',17)+'</div></div>'+
  '<div class="fc-shell"><div class="fc-window" tabindex="0" aria-label="Program flowchart">'+makeSvg()+'</div>'+
  '<div class="fc-aside">'+flowGuide()+'<div class="fc-info" aria-live="polite" aria-atomic="true" hidden></div>'+
- '<div class="fc-controls" hidden>'+ib('backstep','chevron-left','Previous step')+'<span class="fc-position"></span>'+ib('forwardstep','chevron-right','Next step')+ib('endflow','x','Close steps')+'</div></div></div></section>';
+ '<div class="fc-controls" hidden>'+ib('backstep','chevron-left','Previous step')+'<span class="fc-position"></span>'+ib('forwardstep','chevron-right','Next step')+ib('endflow','x','Close steps')+'</div></div></div><div class="build-link">'+btn('openbuilder','workflow',project?'Open starter in builder':'Open in builder','quiet')+'</div></section>';
 }
 function stopFlow(){
  clearTimeout(flowTimer);flowTimer=null;

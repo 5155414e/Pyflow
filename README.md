@@ -9,8 +9,19 @@ Pyflow is a personal learning project created because I learn mathematical and c
 - 90 lessons with simple-English explanations, the purpose of each concept, editable examples and common beginner mistakes.
 - 96 structured flowcharts, including six guided projects, with labelled decisions, loops and step-by-step visual traces.
 - 270 programming exercises across Normal, Intermediate and Advanced levels, with expected outputs and automated checks.
+- A [flowchart builder](https://5155414e.github.io/Pyflow/#builder) with drag-and-drop and tap controls for variables, input, output, decisions, loops and custom Python.
+- A CodeMirror editor with Python syntax colours, line numbers, indentation guides, automatic indentation, undo and redo.
 - An interactive Python 3.12 playground running in a browser worker using Pyodide 0.27.7.
 - Progress, bookmarks, quiz results and code drafts saved locally in the browser.
+
+## Try the builder
+
+Open **Builder**, select **Examples** and choose **Sum of squares**. Run it to see `55`. Move the output inside the loop to see `1`, `5`, `14`, `30` and `55`, one per line.
+
+- Drag a shape to a **+** or select the **+** and choose an instruction. On a phone, tap a shape, choose **Move**, then tap its new position.
+- The generated code uses four spaces per level. **Edit Python** opens a full editor. Tab indents a selection and Shift + Tab outdents it. **Apply to chart** rebuilds the diagram. Advanced constructs such as function and class definitions can share one Python block.
+- **Trace** follows execution. Each chart saves in this browser under **My charts**. Use **Save .py** to keep the Python file.
+- **Build with flowchart** in a practice exercise keeps the selected test visible. **Use in practice** returns the program for grading.
 
 ## Development approach and my contribution
 
@@ -42,14 +53,14 @@ Serve the repository root as a static site rather than opening `index.html` dire
 python -m http.server 8000
 ```
 
-Open <http://localhost:8000>. The first Python run loads the bundled runtime; no external API keys are required. To check the lesson flowchart structures and exercise solutions, run `node flow-test.cjs` and `node verify.cjs` from the repository root.
+Open <http://localhost:8000>. The first Python run loads the bundled runtime; no external API keys are required. To check the lesson flowchart structures and exercise solutions, run `node flow-test.cjs`, `node builder-test.cjs` and `node verify.cjs` from the repository root with Node.js and Python 3.11 or later. The published editor is already bundled. To rebuild only the editor, run `pnpm install --frozen-lockfile` and `node build.mjs ..` inside `editor-src/`.
 
 ## GitHub Pages edition
 
-This static edition is adapted directly from the original Pyflow Site (version 4). The curriculum, interface, flowcharts and Python runtime are retained. GitHub Pages does not provide the original server-side account database, so progress is saved on the current browser/device rather than synced to a signed-in account. The original Site is unchanged. Clearing site data removes locally saved progress.
+This static edition is adapted directly from the original Pyflow Site (version 5). The curriculum, interface, flowcharts and Python runtime are retained. GitHub Pages does not provide the original server-side account database, so progress is saved on the current browser/device rather than synced to a signed-in account. Clearing site data removes locally saved progress.
 
 Advanced AI and robotics lessons are introductory, simplified Python models. Examples requiring external packages such as PyTorch are intended to be run separately in a local Python environment.
 
 ## Third-party credits
 
-[Pyodide](https://github.com/pyodide/pyodide/tree/0.27.7) and [CPython](https://github.com/python/cpython/tree/3.12) provide the browser Python runtime. Their licenses and the licenses for bundled fonts and icons are included in `licenses/`.
+[Pyodide](https://github.com/pyodide/pyodide/tree/0.27.7) and [CPython](https://github.com/python/cpython/tree/3.12) provide the browser Python runtime. [CodeMirror](https://codemirror.net/) and [Lezer](https://lezer.codemirror.net/) power the code editor and Python highlighting. Their licences and the licences for bundled fonts and icons are included in `licenses/`.
